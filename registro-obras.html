@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Obras - Figa | Em Breve</title>
+    <meta name="description" content="Sistema digital e online de registro de obras musicais. Em breve pela Figa.">
+    <meta name="keywords" content="registro obras, cadastro música, direitos autorais, online">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #C4C4C4;
+            --preto: #0A0A0A;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+            line-height: 1.6;
+            padding-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--verde-esmeralda);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lima-neon);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .logo i {
+            color: var(--verde-esmeralda);
+            margin-right: 0.5rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lima-neon);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--lima-neon);
+        }
+        
+        .cta-button {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.3);
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--lima-neon);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Coming Soon Section */
+        .coming-soon {
+            text-align: center;
+            max-width: 900px;
+        }
+        
+        .coming-soon-icon {
+            font-size: 8rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .coming-soon h1 {
+            font-size: 4rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .coming-soon .subtitle {
+            font-size: 1.8rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 2rem;
+        }
+        
+        .coming-soon p {
+            font-size: 1.3rem;
+            color: var(--cinza);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        
+        .features-preview {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(183, 240, 0, 0.1));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: left;
+        }
+        
+        .features-preview h2 {
+            font-size: 2rem;
+            color: var(--lima-neon);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--verde-esmeralda);
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .feature-content h3 {
+            color: var(--lima-neon);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-content p {
+            color: var(--off-white);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .notify-box {
+            background: rgba(28, 181, 163, 0.1);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .notify-box h3 {
+            color: var(--lima-neon);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .notify-box p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .notify-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .notify-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border: 2px solid rgba(28, 181, 163, 0.3);
+            background: rgba(246, 247, 249, 0.1);
+            color: var(--off-white);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .notify-form input:focus {
+            outline: none;
+            border-color: var(--verde-esmeralda);
+        }
+        
+        .notify-form button {
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            background: var(--lima-neon);
+            color: var(--azul-petroleo);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .notify-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(14, 42, 71, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                border-bottom: 2px solid var(--verde-esmeralda);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .coming-soon h1 {
+                font-size: 2.5rem;
+            }
+            
+            .coming-soon .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .coming-soon-icon {
+                font-size: 5rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notify-form {
+                flex-direction: column;
+            }
+            
+            .notify-form input,
+            .notify-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>Figa
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="registro-obras.html" class="active">Registro de Obras</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="coming-soon">
+            <div class="coming-soon-icon">
+                <i class="fas fa-file-signature"></i>
+            </div>
+            
+            <h1>Registro de Obras</h1>
+            <p class="subtitle">Sistema Digital, Facilitado e Online</p>
+            <p>Estamos desenvolvendo uma plataforma revolucionária para registro de obras musicais de forma 100% digital, rápida e descomplicada. Em breve, você poderá registrar suas músicas com poucos cliques.</p>
+            
+            <div class="features-preview">
+                <h2><i class="fas fa-star"></i> O Que Vem Por Aí</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-bolt"></i>
+                        <div class="feature-content">
+                            <h3>Registro Rápido</h3>
+                            <p>Cadastre suas obras em minutos com formulários inteligentes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div class="feature-content">
+                            <h3>100% Online</h3>
+                            <p>Sem papelada, sem burocracia, tudo pela internet</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="feature-content">
+                            <h3>Segurança Total</h3>
+                            <p>Blockchain e criptografia para proteger seus direitos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <div class="feature-content">
+                            <h3>Gestão de Coautores</h3>
+                            <p>Defina splits e participa ções automaticamente</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-barcode"></i>
+                        <div class="feature-content">
+                            <h3>Códigos Automáticos</h3>
+                            <p>ISWC gerado automaticamente no registro</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="feature-content">
+                            <h3>Validação Inteligente</h3>
+                            <p>Sistema detecta duplicatas e valida metadados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="notify-box">
+                <h3><i class="fas fa-bell"></i> Seja Notificado</h3>
+                <p>Deixe seu e-mail e seja o primeiro a saber quando o sistema estiver no ar</p>
+                <form class="notify-form" onsubmit="notifyMe(event)">
+                    <input type="email" placeholder="seu@email.com" required>
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> Quero Saber
+                    </button>
+                </form>
+                <p style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--cinza);">
+                    <i class="fas fa-info-circle"></i> Enquanto isso, entre em contato via WhatsApp para saber mais sobre nossos serviços atuais.
+                </p>
+            </div>
+            
+            <a href="https://wa.me/5521991966325" class="cta-button" style="font-size: 1.3rem; padding: 1.25rem 3rem; margin-top: 2rem;">
+                <i class="fab fa-whatsapp"></i>Falar com Especialista
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Menu Hamburguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Notify Me
+        function notifyMe(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Obrigado! Você será notificado em ${email} quando o sistema estiver disponível.`);
+            event.target.reset();
+        }
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

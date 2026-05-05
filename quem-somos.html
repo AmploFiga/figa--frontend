@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a Figa - Proteção Inteligente de Direitos Musicais através de Sistemas, Tecnologias e Consultoria">
+    <meta name="keywords" content="figa, direitos autorais, consultoria musical, metadata, DDEX, CWR">
+    <title>Quem Somos - Figa</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #707A8A;
+            --preto: #0B0D10;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--off-white);
+            background: var(--azul-petroleo);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--verde-esmeralda);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--off-white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--verde-esmeralda);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--verde-esmeralda);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--verde-esmeralda);
+        }
+        
+        .nav-cta {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .nav-cta:hover {
+            background: var(--lima-neon);
+        }
+        
+        .nav-cta::after {
+            display: none;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--verde-esmeralda);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* HERO */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--azul-petroleo) 0%, #0a1f35 100%);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: var(--verde-esmeralda);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 40px rgba(28, 181, 163, 0.4);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 span {
+            color: var(--verde-esmeralda);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--cinza);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* SECTIONS */
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--off-white);
+        }
+        
+        .section-title span {
+            color: var(--verde-esmeralda);
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: rgba(28, 181, 163, 0.05);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(28, 181, 163, 0.3);
+            border-color: var(--lima-neon);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--lima-neon);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--verde-esmeralda);
+        }
+        
+        .card p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        .amuleto {
+            background: linear-gradient(180deg, var(--azul-petroleo) 0%, #0a1f35 100%);
+        }
+        
+        .diferenciacao {
+            background: #0a1f35;
+        }
+        
+        .servicos {
+            background: var(--azul-petroleo);
+        }
+        
+        .card-servico {
+            background: rgba(183, 240, 0, 0.05);
+            border: 2px solid var(--lima-neon);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .card-servico:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(183, 240, 0, 0.3);
+            background: rgba(183, 240, 0, 0.08);
+        }
+        
+        .card-servico h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--lima-neon);
+        }
+        
+        .card-servico ul {
+            list-style: none;
+        }
+        
+        .card-servico li {
+            padding: 10px 0;
+            color: var(--cinza);
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .card-servico li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--lima-neon);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .wave-divider {
+            width: 100%;
+            height: 60px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath fill='%231CB5A3' fill-opacity='0.2' d='M0,30 Q300,0 600,30 T1200,30 L1200,60 L0,60 Z'/%3E%3C/svg%3E") repeat-x;
+            background-size: 1200px 60px;
+            margin: 50px 0;
+        }
+        
+        /* COMO FUNCIONA */
+        .como-funciona {
+            background: #0a1f35;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover .step-number {
+            transform: scale(1.2) rotate(360deg);
+            background: var(--lima-neon);
+        }
+        
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--verde-esmeralda);
+        }
+        
+        .step p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--preto);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: var(--cinza);
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--verde-esmeralda);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(112, 122, 138, 0.2);
+            color: var(--cinza);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(14, 42, 71, 0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 50px 20px;
+                transition: left 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-hand-rock"></i>
+                </div>
+                <span>Figa</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html" class="active">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="nav-cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contato
+                </a></li>
+            </ul>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hand-rock"></i>
+            </div>
+            <h1>Quem <span>Somos</span></h1>
+            <p class="subtitle">Proteção Inteligente de Direitos Musicais</p>
+            <p>Sistemas, Tecnologias e Consultoria através de Precisão de Dados</p>
+        </div>
+    </section>
+    
+    <div class="wave-divider"></div>
+    
+    <!-- O AMULETO MODERNO -->
+    <section class="amuleto">
+        <div class="container">
+            <h2 class="section-title">O <span>Amuleto Moderno</span></h2>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fas fa-gem card-icon"></i>
+                    <h3>Essência da Marca</h3>
+                    <p>A Figa transcende a consultoria tradicional, posicionando-se como o amuleto moderno que protege e maximiza o valor da música na era digital</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bullseye card-icon"></i>
+                    <h3>Posicionamento Único</h3>
+                    <p>União estratégica entre tradição cultural brasileira e inteligência de dados de ponta</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3>Missão</h3>
+                    <p>Proteger, otimizar e valorizar o patrimônio musical através de inteligência de dados e expertise especializada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="wave-divider"></div>
+    
+    <!-- NOSSA DIFERENCIAÇÃO -->
+    <section class="diferenciacao">
+        <div class="container">
+            <h2 class="section-title">Nossa <span>Diferenciação Única</span></h2>
+            <div class="grid-4">
+                <div class="card">
+                    <i class="fas fa-balance-scale card-icon"></i>
+                    <h3>Neutralidade Consultiva</h3>
+                    <p>Não somos editora, distribuidora ou associação. Somos advisors independentes focados 100% no interesse do cliente</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-code card-icon"></i>
+                    <h3>Expertise Técnica</h3>
+                    <p>Domínio completo de DDEX, CWR, ISRC/ISWC. Integração com sistemas globais e metadata standards</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-flag card-icon"></i>
+                    <h3>Fluência Brasil</h3>
+                    <p>Conhecimento profundo das entidades de gestão coletiva e compreensão das nuances legais e culturais nacionais</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line card-icon"></i>
+                    <h3>Precisão de Dados</h3>
+                    <p>Tecnologia de ponta para matching de obras, validação de metadados e otimização de distribuição digital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="wave-divider"></div>
+    
+    <!-- NOSSOS SERVIÇOS -->
+    <section class="servicos">
+        <div class="container">
+            <h2 class="section-title">Nossos <span>Serviços</span></h2>
+            <div class="grid-3">
+                <div class="card-servico">
+                    <i class="fas fa-cogs card-icon"></i>
+                    <h3>SISTEMAS</h3>
+                    <ul>
+                        <li>Gestão de catálogos musicais</li>
+                        <li>Reconciliação automática de dados</li>
+                        <li>Dashboard de analytics em tempo real</li>
+                        <li>Monitoramento de plataformas digitais</li>
+                    </ul>
+                </div>
+                <div class="card-servico">
+                    <i class="fas fa-microchip card-icon"></i>
+                    <h3>TECNOLOGIAS</h3>
+                    <ul>
+                        <li>Integração DDEX/CWR completa</li>
+                        <li>Governança de dados e compliance LGPD</li>
+                        <li>APIs customizadas para plataformas</li>
+                        <li>Automação de processos de metadata</li>
+                    </ul>
+                </div>
+                <div class="card-servico">
+                    <i class="fas fa-handshake card-icon"></i>
+                    <h3>CONSULTORIA</h3>
+                    <ul>
+                        <li>Auditoria completa de metadados</li>
+                        <li>Estratégia de distribuição digital</li>
+                        <li>Otimização de receitas</li>
+                        <li>Assessoria em direitos autorais</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="wave-divider"></div>
+    
+    <!-- COMO FUNCIONA -->
+    <section class="como-funciona">
+        <div class="container">
+            <h2 class="section-title">Como <span>Trabalhamos</span></h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>DIAGNÓSTICO</h3>
+                    <p>Análise completa do seu catálogo e identificação de oportunidades de otimização</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>ANÁLISE</h3>
+                    <p>Cruzamento de dados, validação ISRC/ISWC e mapeamento de gaps de metadata</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>IMPLEMENTAÇÃO</h3>
+                    <p>Correção de metadados e integração DDEX/CWR com plataformas digitais</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>OTIMIZAÇÃO CONTÍNUA</h3>
+                    <p>Monitoramento ativo e relatórios periódicos de performance e distribuição</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Figa</h4>
+                    <p>Proteção Inteligente de Direitos Musicais através de Sistemas, Tecnologias e Consultoria.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Portal</h4>
+                    <a href="index.html">Home</a>
+                    <a href="quem-somos.html">Quem Somos</a>
+                    <a href="mercado-digital.html">Mercado Digital</a>
+                    <a href="cadastro-distribuicao.html">Cadastro & Distribuição</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Educação</h4>
+                    <a href="distribuicao.html">Distribuição de Direitos</a>
+                    <a href="arrecadacao.html">Arrecadação</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="https://wa.me/5521991966325" target="_blank">WhatsApp: (21) 99196-6325</a>
+                    <a href="mailto:pedro@amplo.app.br">pedro@amplo.app.br</a>
+                    <a href="https://figa.app.br">figa.app.br</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2026 Figa. Proteção Inteligente de Direitos Musicais.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (mobileMenuToggle && navMenu) {
+            mobileMenuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

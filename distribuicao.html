@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribuição de Direitos Autorais - Figa | Guia Completo</title>
+    <meta name="description" content="Guia completo sobre distribuição de direitos autorais musicais no Brasil. Tipos de direitos, processos e regulamentação.">
+    <meta name="keywords" content="distribuição, direitos autorais, música, royalties, execução pública, mecânico, sincronização">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #C4C4C4;
+            --preto: #0A0A0A;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--verde-esmeralda);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lima-neon);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .logo i {
+            color: var(--verde-esmeralda);
+            margin-right: 0.5rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lima-neon);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--lima-neon);
+        }
+        
+        .cta-button {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.3);
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--lima-neon);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        /* Page Layout */
+        .page-wrapper {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            width: 300px;
+            height: fit-content;
+            background: rgba(28, 181, 163, 0.1);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .sidebar h3 {
+            font-size: 1.2rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .sidebar-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .sidebar-menu a i {
+            color: var(--verde-esmeralda);
+            width: 20px;
+        }
+        
+        .sidebar-menu a:hover {
+            background: rgba(28, 181, 163, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-menu a.active {
+            background: rgba(183, 240, 0, 0.15);
+            border-left: 3px solid var(--lima-neon);
+            color: var(--lima-neon);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-section .subtitle {
+            font-size: 1.3rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--cinza);
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section h2 i {
+            color: var(--verde-esmeralda);
+        }
+        
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--verde-esmeralda), var(--lima-neon));
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--verde-esmeralda), var(--lima-neon));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 5px 20px rgba(28, 181, 163, 0.4);
+        }
+        
+        .timeline-content {
+            background: rgba(28, 181, 163, 0.1);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateX(10px);
+            border-color: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(28, 181, 163, 0.2);
+        }
+        
+        .timeline-content h3 {
+            color: var(--lima-neon);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-content p {
+            color: var(--off-white);
+            margin-bottom: 1rem;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(14, 42, 71, 0.8));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--verde-esmeralda), var(--lima-neon));
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--lima-neon);
+            box-shadow: 0 15px 40px rgba(28, 181, 163, 0.3);
+        }
+        
+        .info-card h3 {
+            color: var(--lima-neon);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .info-card h3 i {
+            font-size: 2rem;
+            color: var(--verde-esmeralda);
+        }
+        
+        .info-card .percentage {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--verde-esmeralda);
+            margin: 1rem 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .info-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .info-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(28, 181, 163, 0.2);
+            color: var(--off-white);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .info-card ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-card ul li i {
+            color: var(--lima-neon);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            background: rgba(28, 181, 163, 0.05);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--verde-esmeralda), var(--lima-neon));
+            color: var(--azul-petroleo);
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .comparison-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(28, 181, 163, 0.2);
+            color: var(--off-white);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(28, 181, 163, 0.1);
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: rgba(28, 181, 163, 0.1);
+            border-left: 4px solid var(--verde-esmeralda);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .info-box h4 {
+            color: var(--lima-neon);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .info-box p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        .info-box.warning {
+            border-left-color: #FFA500;
+            background: rgba(255, 165, 0, 0.1);
+        }
+        
+        .info-box.warning h4 {
+            color: #FFA500;
+        }
+        
+        /* Interactive Visual */
+        .distribution-visual {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(14, 42, 71, 0.8));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        
+        .distribution-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .chart-item {
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .chart-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .chart-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .chart-circle::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: inherit;
+            opacity: 0.3;
+            z-index: -1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .chart-item:nth-child(1) .chart-circle {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+        }
+        
+        .chart-item:nth-child(2) .chart-circle {
+            background: linear-gradient(135deg, #4ECDC4, #95E1D3);
+        }
+        
+        .chart-item:nth-child(3) .chart-circle {
+            background: linear-gradient(135deg, #FFE66D, #FFED4E);
+        }
+        
+        .chart-item:nth-child(4) .chart-circle {
+            background: linear-gradient(135deg, #A8E6CF, #C7EADA);
+        }
+        
+        .chart-label {
+            color: var(--verde-esmeralda);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(14, 42, 71, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                border-bottom: 2px solid var(--verde-esmeralda);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .timeline::before {
+                left: 15px;
+            }
+            
+            .timeline-number {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .timeline-item {
+                padding-left: 70px;
+            }
+            
+            .distribution-chart {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>Figa
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="distribuicao.html" class="active">Distribuição</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-compass"></i>Navegação</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#visao-geral" class="active"><i class="fas fa-eye"></i>Visão Geral</a></li>
+                <li><a href="#processo"><i class="fas fa-list-ol"></i>Processo de Distribuição</a></li>
+                <li><a href="#tipos-direitos"><i class="fas fa-coins"></i>Tipos de Direitos</a></li>
+                <li><a href="#splits"><i class="fas fa-chart-pie"></i>Divisão de Royalties</a></li>
+                <li><a href="#codigos"><i class="fas fa-barcode"></i>Códigos e Identificação</a></li>
+                <li><a href="#regulamento"><i class="fas fa-gavel"></i>Regulamento</a></li>
+                <li><a href="#sistemas-figa"><i class="fas fa-microchip"></i>Sistemas & Tecnologia</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero -->
+            <section class="hero-section">
+                <h1>Distribuição de Direitos Autorais</h1>
+                <p class="subtitle">Como os direitos autorais são distribuídos aos titulares</p>
+                <p>Entenda o processo completo de distribuição, desde a arrecadação até o pagamento final aos compositores, intérpretes e demais titulares de direitos.</p>
+            </section>
+
+            <!-- Visão Geral -->
+            <section id="visao-geral" class="section">
+                <h2><i class="fas fa-eye"></i>Visão Geral</h2>
+                <p>A distribuição de direitos autorais é o processo pelo qual os valores arrecadados pela utilização de obras musicais são repassados aos seus legítimos titulares. No Brasil, este processo é regulado pela Lei 9.610/98 (Lei de Direitos Autorais) e fiscalizado pelo órgão competente.</p>
+                
+                <div class="distribution-visual">
+                    <h3 style="color: var(--lima-neon); font-size: 1.8rem; margin-bottom: 2rem;">Fluxo de Distribuição</h3>
+                    <div class="distribution-chart">
+                        <div class="chart-item">
+                            <div class="chart-circle">1</div>
+                            <div class="chart-label">Arrecadação</div>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--verde-esmeralda); font-size: 2rem;"></i>
+                        <div class="chart-item">
+                            <div class="chart-circle">2</div>
+                            <div class="chart-label">Processamento</div>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--verde-esmeralda); font-size: 2rem;"></i>
+                        <div class="chart-item">
+                            <div class="chart-circle">3</div>
+                            <div class="chart-label">Cálculo</div>
+                        </div>
+                        <i class="fas fa-arrow-right" style="color: var(--verde-esmeralda); font-size: 2rem;"></i>
+                        <div class="chart-item">
+                            <div class="chart-circle">4</div>
+                            <div class="chart-label">Distribuição</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--cinza); margin-top: 2rem;">Os valores são distribuídos conforme a participação de cada titular na obra</p>
+                </div>
+            </section>
+
+            <!-- Processo -->
+            <section id="processo" class="section">
+                <h2><i class="fas fa-list-ol"></i>Processo de Distribuição</h2>
+                <p>A distribuição de direitos autorais segue um processo estruturado e regulamentado:</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-content">
+                            <h3>Identificação da Obra</h3>
+                            <p>Cada execução, stream ou uso da obra é identificado por códigos únicos (ISRC, ISWC) que permitem rastrear seu uso em diferentes plataformas e meios de comunicação.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-content">
+                            <h3>Registro de Execução</h3>
+                            <p>As plataformas, rádios, TVs e outros usuários reportam as execuções através de relatórios (playlists, logs de streaming, setlists de shows). Estes dados são processados e validados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-content">
+                            <h3>Cálculo de Valores</h3>
+                            <p>Com base nas regras de cada segmento, são calculados os valores devidos por cada uso. Os percentuais variam conforme o tipo de direito (execução pública, mecânico, sincronização).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">4</div>
+                        <div class="timeline-content">
+                            <h3>Identificação de Titulares</h3>
+                            <p>Através do cadastro na associação de música, são identificados todos os titulares da obra (compositores, editores, coautores) e suas respectivas participações (splits).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">5</div>
+                        <div class="timeline-content">
+                            <h3>Distribuição aos Titulares</h3>
+                            <p>Os valores são distribuídos proporcionalmente às participações cadastradas. Compositores recebem sua parte, editoras a delas, e assim sucessivamente.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">6</div>
+                        <div class="timeline-content">
+                            <h3>Pagamento</h3>
+                            <p>As associações realizam o pagamento aos seus filiados conforme periodicidade estabelecida (mensal, trimestral ou semestral), após dedução de taxas administrativas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tipos de Direitos -->
+            <section id="tipos-direitos" class="section">
+                <h2><i class="fas fa-coins"></i>Tipos de Direitos</h2>
+                <p>Os direitos autorais musicais são divididos em categorias principais:</p>
+                
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-broadcast-tower"></i>Execução Pública</h3>
+                        <div class="percentage">~70%</div>
+                        <p>Gerado quando a música é executada publicamente em rádio, TV, shows, estabelecimentos comerciais, streaming e outros ambientes públicos.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Rádio e TV</li>
+                            <li><i class="fas fa-check"></i>Streaming (Spotify, Apple Music)</li>
+                            <li><i class="fas fa-check"></i>Shows e eventos</li>
+                            <li><i class="fas fa-check"></i>Bares, restaurantes, lojas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-compact-disc"></i>Direito Mecânico</h3>
+                        <div class="percentage">~20%</div>
+                        <p>Gerado pela reprodução mecânica da obra, seja física (CDs, vinis) ou digital (downloads, streams on-demand).</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>CDs e vinis</li>
+                            <li><i class="fas fa-check"></i>Downloads digitais</li>
+                            <li><i class="fas fa-check"></i>Streaming on-demand</li>
+                            <li><i class="fas fa-check"></i>Ringtones</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-film"></i>Sincronização</h3>
+                        <div class="percentage">~10%</div>
+                        <p>Gerado quando a música é sincronizada com imagens em produções audiovisuais.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Cinema e séries</li>
+                            <li><i class="fas fa-check"></i>Comerciais de TV</li>
+                            <li><i class="fas fa-check"></i>Jogos eletrônicos</li>
+                            <li><i class="fas fa-check"></i>Vídeos corporativos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Splits -->
+            <section id="splits" class="section">
+                <h2><i class="fas fa-chart-pie"></i>Divisão de Royalties (Splits)</h2>
+                <p>Os royalties são divididos entre os diversos titulares conforme suas participações cadastradas na obra:</p>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i>Como funciona</h4>
+                    <p>Cada obra musical pode ter múltiplos titulares: compositores, letristas, editores musicais e intérpretes. A soma de todas as participações deve totalizar 100%. A distribuição é feita proporcionalmente a essas porcentagens.</p>
+                </div>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Titular</th>
+                                <th>Participação Típica</th>
+                                <th>Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Compositor</strong></td>
+                                <td>25-50%</td>
+                                <td>Criador da melodia e/ou harmonia</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Letrista</strong></td>
+                                <td>25-50%</td>
+                                <td>Autor da letra da música</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Editor Musical</strong></td>
+                                <td>20-50%</td>
+                                <td>Empresa que explora comercialmente a obra</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coautores</strong></td>
+                                <td>Variável</td>
+                                <td>Participações divididas conforme acordo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-box warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i>Atenção</h4>
+                    <p>É fundamental registrar corretamente os splits antes do lançamento da obra. Alterações posteriores podem ser complexas e demoradas, gerando conflitos e atraso nos pagamentos.</p>
+                </div>
+            </section>
+
+            <!-- Códigos -->
+            <section id="codigos" class="section">
+                <h2><i class="fas fa-barcode"></i>Códigos e Identificação</h2>
+                <p>Para garantir a correta distribuição, obras e gravações utilizam códigos padronizados internacionalmente:</p>
+                
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-music"></i>ISRC</h3>
+                        <p><strong>International Standard Recording Code</strong></p>
+                        <p>Código único de 12 caracteres que identifica cada gravação específica. É como uma impressão digital da faixa gravada.</p>
+                        <p style="margin-top: 1rem; font-family: 'IBM Plex Mono', monospace; color: var(--lima-neon);">Exemplo: BR-ABC-12-34567</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-file-alt"></i>ISWC</h3>
+                        <p><strong>International Standard Musical Work Code</strong></p>
+                        <p>Código único que identifica a obra musical (composição), independente de quantas versões ou gravações existam.</p>
+                        <p style="margin-top: 1rem; font-family: 'IBM Plex Mono', monospace; color: var(--lima-neon);">Exemplo: T-123.456.789-0</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-user-circle"></i>IPI</h3>
+                        <p><strong>Interested Party Information</strong></p>
+                        <p>Código que identifica cada titular de direitos (compositor, editor, etc.) nos sistemas internacionais de gestão coletiva.</p>
+                        <p style="margin-top: 1rem; font-family: 'IBM Plex Mono', monospace; color: var(--lima-neon);">Exemplo: 00123456789</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regulamento -->
+            <section id="regulamento" class="section">
+                <h2><i class="fas fa-gavel"></i>Regulamento de Distribuição</h2>
+                <p>A distribuição de direitos autorais no Brasil segue regulamentos específicos:</p>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-book"></i>Base Legal</h4>
+                    <p>Lei 9.610/98 (Lei de Direitos Autorais) estabelece os princípios fundamentais. O órgão responsável pela arrecadação possui regulamento próprio que define critérios de distribuição, prazos, taxas administrativas e procedimentos de contestação.</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-calendar-alt"></i>Prazos</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Distribuição trimestral ou semestral</li>
+                            <li><i class="fas fa-check"></i>Prazo de até 6 meses para processamento</li>
+                            <li><i class="fas fa-check"></i>Relatórios disponibilizados aos filiados</li>
+                            <li><i class="fas fa-check"></i>Possibilidade de contestação em até 90 dias</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-percentage"></i>Taxas</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Taxa administrativa: até 25% do arrecadado</li>
+                            <li><i class="fas fa-check"></i>Varia conforme a associação</li>
+                            <li><i class="fas fa-check"></i>Cobre custos de fiscalização e operação</li>
+                            <li><i class="fas fa-check"></i>Transparência nos relatórios</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-shield-alt"></i>Direitos</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Acesso a relatórios detalhados</li>
+                            <li><i class="fas fa-check"></i>Contestação de valores</li>
+                            <li><i class="fas fa-check"></i>Correção de cadastros</li>
+                            <li><i class="fas fa-check"></i>Fiscalização de terceiros</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sistemas e Tecnologia Figa -->
+            <section id="sistemas-figa" class="section" style="background: linear-gradient(135deg, rgba(28, 181, 163, 0.05), rgba(183, 240, 0, 0.05)); padding: 4rem 2rem; border-radius: 20px; margin-top: 5rem;">
+                <h2><i class="fas fa-microchip"></i>Sistemas e Tecnologia Figa</h2>
+                <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; font-size: 1.15rem;">A Figa desenvolve sistemas proprietários para trazer inteligência, clareza e eficiência ao mundo dos direitos autorais. Nossa tecnologia transforma dados complexos em insights acionáveis.</p>
+                
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-database"></i>Plataforma de Dados</h3>
+                        <p>Sistema robusto de coleta, processamento e visualização de dados de múltiplas fontes.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Dashboard interativo em tempo real</li>
+                            <li><i class="fas fa-check"></i>Consolidação automática de relatórios</li>
+                            <li><i class="fas fa-check"></i>Análise preditiva e alertas inteligentes</li>
+                            <li><i class="fas fa-check"></i>Visualização gráfica avançada</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-exchange-alt"></i>Cruzamento de Dados</h3>
+                        <p>Integração e reconciliação de dados de streaming, distribuidoras e múltiplas fontes de execução.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Matching automático de obras</li>
+                            <li><i class="fas fa-check"></i>Detecção de inconsistências</li>
+                            <li><i class="fas fa-check"></i>Identificação de valores não pagos</li>
+                            <li><i class="fas fa-check"></i>Histórico completo de execuções</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-plug"></i>Integrações via API</h3>
+                        <p>APIs robustas para integração com sistemas de terceiros e automação de processos.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>RESTful API documentada</li>
+                            <li><i class="fas fa-check"></i>Webhooks para eventos em tempo real</li>
+                            <li><i class="fas fa-check"></i>Autenticação segura (OAuth 2.0)</li>
+                            <li><i class="fas fa-check"></i>SDKs para principais linguagens</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-cogs"></i>Gestão de Catálogo</h3>
+                        <p>Sistema completo para gerenciamento de obras, titulares e participações (splits).</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Cadastro e edição de obras</li>
+                            <li><i class="fas fa-check"></i>Gestão de splits e titularidades</li>
+                            <li><i class="fas fa-check"></i>Controle de versões e alterações</li>
+                            <li><i class="fas fa-check"></i>Exportação em formatos padrão</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-file-code"></i>Metadata Management</h3>
+                        <p>Ferramentas para gestão profissional de metadata musical (DDEX, CWR).</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Validação automática de metadata</li>
+                            <li><i class="fas fa-check"></i>Geração de arquivos DDEX/CWR</li>
+                            <li><i class="fas fa-check"></i>Enriquecimento de dados</li>
+                            <li><i class="fas fa-check"></i>Compliance com padrões internacionais</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-chart-line"></i>Analytics & BI</h3>
+                        <p>Business Intelligence aplicado a direitos autorais com análises avançadas.</p>
+                        <ul>
+                            <li><i class="fas fa-check"></i>Relatórios customizáveis</li>
+                            <li><i class="fas fa-check"></i>Análise por obra, período, região</li>
+                            <li><i class="fas fa-check"></i>Comparação de desempenho</li>
+                            <li><i class="fas fa-check"></i>Exportação para Excel, PDF, CSV</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="info-box" style="margin-top: 3rem;">
+                    <h4><i class="fas fa-rocket"></i>Tecnologia de Ponta</h4>
+                    <p>Nossos sistemas são desenvolvidos com as mais modernas tecnologias: cloud computing escalável, machine learning para detecção de padrões, segurança avançada (criptografia end-to-end, LGPD compliant) e arquitetura de microserviços para alta disponibilidade. Oferecemos APIs REST documentadas, suporte a webhooks, SDKs em Python, JavaScript e PHP, e integrações nativas com principais plataformas do mercado.</p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <h3 style="color: var(--lima-neon); font-size: 1.8rem; margin-bottom: 1rem;">
+                        <i class="fas fa-lightbulb"></i> Nossa Missão
+                    </h3>
+                    <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                        Transformar dados complexos em <strong style="color: var(--lima-neon);">clareza</strong>, processos manuais em <strong style="color: var(--verde-esmeralda);">automação</strong> e informações fragmentadas em <strong style="color: var(--lima-neon);">inteligência acionável</strong>. Com a Figa, você recupera valores perdidos, identifica oportunidades e maximiza seu potencial de arrecadação.
+                    </p>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="section" style="text-align: center; margin-top: 5rem;">
+                <h2 style="justify-content: center;"><i class="fas fa-rocket"></i>Simplifique Seus Direitos Autorais</h2>
+                <p style="max-width: 700px; margin: 0 auto 2rem;">Conte com a tecnologia da Figa para entender, gerenciar e maximizar seus direitos autorais. Entre em contato e descubra como podemos ajudar.</p>
+                <a href="https://wa.me/5521991966325" class="cta-button" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    <i class="fab fa-whatsapp"></i>Fale com Nossa Equipe
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Menu Hamburguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Sidebar Navigation
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Intersection Observer para sidebar
+        const sections = document.querySelectorAll('.section');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -66%',
+            threshold: 0
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    sidebarLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        sections.forEach(section => {
+            if (section.id) {
+                observer.observe(section);
+            }
+        });
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

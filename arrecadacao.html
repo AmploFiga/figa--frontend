@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrecadação de Direitos Autorais - Figa | Guia Completo</title>
+    <meta name="description" content="Entenda como funciona a arrecadação de direitos autorais no Brasil. Simulador, regras por segmento e guia completo.">
+    <meta name="keywords" content="arrecadação, direitos autorais, royalties, música, streaming, rádio, TV, shows">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #C4C4C4;
+            --preto: #0A0A0A;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--verde-esmeralda);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lima-neon);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .logo i {
+            color: var(--verde-esmeralda);
+            margin-right: 0.5rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lima-neon);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--lima-neon);
+        }
+        
+        .cta-button {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.3);
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--lima-neon);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        /* Page Layout */
+        .page-wrapper {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 2rem;
+            padding: 2rem;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            width: 280px;
+            height: fit-content;
+            background: rgba(28, 181, 163, 0.1);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .sidebar h3 {
+            font-size: 1.2rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .sidebar-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .sidebar-menu a i {
+            color: var(--verde-esmeralda);
+            width: 20px;
+        }
+        
+        .sidebar-menu a:hover {
+            background: rgba(28, 181, 163, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-menu a.active {
+            background: rgba(183, 240, 0, 0.15);
+            border-left: 3px solid var(--lima-neon);
+            color: var(--lima-neon);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-section .subtitle {
+            font-size: 1.3rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--cinza);
+        }
+        
+        /* Disclaimer */
+        .disclaimer {
+            background: linear-gradient(135deg, rgba(183, 240, 0, 0.15), rgba(28, 181, 163, 0.15));
+            border: 2px solid var(--lima-neon);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .disclaimer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(183, 240, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .disclaimer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .disclaimer h3 {
+            color: var(--lima-neon);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .disclaimer h3 i {
+            font-size: 2rem;
+        }
+        
+        .disclaimer p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .disclaimer strong {
+            color: var(--verde-esmeralda);
+            font-weight: 600;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section h2 i {
+            color: var(--verde-esmeralda);
+        }
+        
+        .section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--cinza);
+        }
+        
+        /* Simulator Card */
+        .simulator-card {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(14, 42, 71, 0.8));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .simulator-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .simulator-header h3 {
+            font-size: 2rem;
+            color: var(--lima-neon);
+            margin-bottom: 0.5rem;
+        }
+        
+        .simulator-header p {
+            color: var(--cinza);
+            font-size: 1.1rem;
+        }
+        
+        .simulator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: var(--verde-esmeralda);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group select {
+            background: rgba(246, 247, 249, 0.1);
+            border: 2px solid rgba(28, 181, 163, 0.3);
+            color: var(--off-white);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--verde-esmeralda);
+            background: rgba(246, 247, 249, 0.15);
+        }
+        
+        .form-group select option {
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+        }
+        
+        .calculate-button {
+            background: var(--lima-neon);
+            color: var(--azul-petroleo);
+            padding: 1.25rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 2rem auto 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .calculate-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(183, 240, 0, 0.4);
+        }
+        
+        .results-panel {
+            display: none;
+            background: rgba(183, 240, 0, 0.1);
+            border: 2px solid var(--lima-neon);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .results-panel.active {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .result-item {
+            background: rgba(14, 42, 71, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(28, 181, 163, 0.3);
+        }
+        
+        .result-item .label {
+            color: var(--cinza);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-item .value {
+            color: var(--lima-neon);
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .result-item .subtitle {
+            color: var(--verde-esmeralda);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Segments Grid */
+        .segments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .segment-card {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(14, 42, 71, 0.8));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .segment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--verde-esmeralda), var(--lima-neon));
+        }
+        
+        .segment-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--lima-neon);
+            box-shadow: 0 15px 40px rgba(28, 181, 163, 0.3);
+        }
+        
+        .segment-card h3 {
+            font-size: 1.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .segment-card h3 i {
+            font-size: 2rem;
+            color: var(--verde-esmeralda);
+        }
+        
+        .segment-card .percentage {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--verde-esmeralda);
+            margin: 1rem 0;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .segment-card p {
+            color: var(--off-white);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .segment-card .rules-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .segment-card .rules-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(28, 181, 163, 0.2);
+            color: var(--cinza);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        
+        .segment-card .rules-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .segment-card .rules-list li i {
+            color: var(--lima-neon);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: rgba(28, 181, 163, 0.1);
+            border-left: 4px solid var(--verde-esmeralda);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .info-box h4 {
+            color: var(--lima-neon);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .info-box p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(14, 42, 71, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                border-bottom: 2px solid var(--verde-esmeralda);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .segments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .simulator-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>Figa
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="arrecadacao.html" class="active">Arrecadação</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-compass"></i>Navegação</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#visao-geral" class="active"><i class="fas fa-eye"></i>Visão Geral</a></li>
+                <li><a href="#simulador"><i class="fas fa-calculator"></i>Simulador</a></li>
+                <li><a href="#streaming"><i class="fas fa-headphones"></i>Streaming</a></li>
+                <li><a href="#radio-tv"><i class="fas fa-broadcast-tower"></i>Rádio & TV</a></li>
+                <li><a href="#shows"><i class="fas fa-music"></i>Shows & Eventos</a></li>
+                <li><a href="#estabelecimentos"><i class="fas fa-store"></i>Estabelecimentos</a></li>
+                <li><a href="#cinema"><i class="fas fa-film"></i>Cinema & Audiovisual</a></li>
+                <li><a href="#redes-sociais"><i class="fas fa-share-alt"></i>Redes Sociais</a></li>
+                <li><a href="#telefonia"><i class="fas fa-phone"></i>Telefonia</a></li>
+                <li><a href="#sonorizacao"><i class="fas fa-volume-up"></i>Sonorização Ambiental</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero -->
+            <section class="hero-section">
+                <h1>Arrecadação de Direitos Autorais</h1>
+                <p class="subtitle">Entenda como funciona o sistema de arrecadação no Brasil</p>
+                <p>Um guia completo sobre as regras, segmentos e formas de cobrança dos direitos autorais. Utilize nosso simulador para estimar valores e compreenda todo o processo de forma clara e transparente.</p>
+            </section>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <div class="disclaimer-content">
+                    <h3><i class="fas fa-info-circle"></i>Importante: Papel da Figa</h3>
+                    <p><strong>A Figa NÃO participa do processo de arrecadação de direitos autorais.</strong> Nossa função é fornecer clareza, inteligência e tecnologia para facilitar o entendimento e a gestão das suas informações. A arrecadação no Brasil é realizada por entidades especializadas que atuam em conjunto com as associações de música.</p>
+                    <p style="margin-top: 1rem;">A Figa desenvolve <strong>sistemas avançados de dados</strong> para facilitar a leitura de informações, cruzamento de dados e análise de royalties, ajudando artistas e titulares a compreenderem seus direitos.</p>
+                </div>
+            </div>
+
+            <!-- Visão Geral -->
+            <section id="visao-geral" class="section">
+                <h2><i class="fas fa-eye"></i>Visão Geral</h2>
+                <p>A arrecadação de direitos autorais no Brasil é dividida em diferentes segmentos, cada um com suas regras específicas de cobrança. Os valores arrecadados são distribuídos entre compositores, editores e demais titulares de direitos.</p>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-lightbulb"></i>Como a Figa pode ajudar</h4>
+                    <p>Desenvolvemos sistemas inteligentes que cruzam dados de diferentes fontes, facilitando a leitura e compreensão dos seus relatórios de arrecadação. Nossa tecnologia identifica inconsistências, oportunidades e fornece análises detalhadas do seu desempenho em cada segmento.</p>
+                </div>
+            </section>
+
+            <!-- Simulador -->
+            <section id="simulador" class="section">
+                <h2><i class="fas fa-calculator"></i>Simulador de Arrecadação</h2>
+                <p>Calcule estimativas de valores de arrecadação com base em diferentes segmentos e volumes de execução.</p>
+                
+                <div class="simulator-card">
+                    <div class="simulator-header">
+                        <h3><i class="fas fa-chart-line"></i>Simulador Interativo</h3>
+                        <p>Preencha os dados abaixo para calcular uma estimativa de arrecadação baseada nas regras de cada segmento</p>
+                    </div>
+                    
+                    <form class="simulator-form" id="simulatorForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-music"></i>Segmento de Uso</label>
+                            <select id="segmento" required onchange="mostrarInfoSegmento()">
+                                <option value="">Selecione o segmento...</option>
+                                <option value="streaming">Streaming Musical</option>
+                                <option value="radio">Rádio</option>
+                                <option value="tv">Televisão (TV Aberta)</option>
+                                <option value="show">Shows e Eventos</option>
+                                <option value="estabelecimento">Estabelecimentos Comerciais</option>
+                                <option value="cinema">Cinema/Audiovisual</option>
+                                <option value="sincronizacao">Sincronização</option>
+                                <option value="digital_publico">Uso Digital Público</option>
+                            </select>
+                        </div>
+                        
+                        <div class="info-box" id="infoSegmento" style="display: none; margin: 1.5rem 0; padding: 1rem; background: rgba(183,240,0,0.1); border-left: 3px solid var(--lima-neon); border-radius: 8px;">
+                            <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;"></p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-play"></i><span id="labelExecucoes">Volume de Execuções</span></label>
+                            <input type="number" id="execucoes" placeholder="Digite o volume" required>
+                            <small style="color: var(--cinza); font-size: 0.85rem; display: block; margin-top: 0.5rem;" id="helpExecucoes">Ex: 10.000 execuções</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-percentage"></i>Sua Participação (%)</label>
+                            <input type="number" id="participacao" placeholder="Ex: 50" min="1" max="100" value="50" required>
+                            <small style="color: var(--cinza); font-size: 0.85rem; display: block; margin-top: 0.5rem;">Percentual de participação autoral na obra</small>
+                        </div>
+                    </form>
+                    
+                    <button class="calculate-button" onclick="calcularSimulacao()">
+                        <i class="fas fa-calculator"></i>Calcular Estimativa
+                    </button>
+                    
+                    <div class="results-panel" id="resultsPanel">
+                        <h4 style="color: var(--lima-neon); text-align: center; font-size: 1.5rem; margin-bottom: 1rem;">
+                            <i class="fas fa-chart-pie"></i> Resultados da Simulação
+                        </h4>
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="label">Valor Total Estimado</div>
+                                <div class="value" id="valorTotal">R$ 0,00</div>
+                                <div class="subtitle">Valor bruto do segmento</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">Sua Parte</div>
+                                <div class="value" id="suaParte">R$ 0,00</div>
+                                <div class="subtitle">Baseado na sua participação</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">Valor por Execução</div>
+                                <div class="value" id="valorPorExecucao">R$ 0,00</div>
+                                <div class="subtitle">Média do segmento</div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1.5rem; color: var(--cinza); font-size: 0.9rem;">
+                            <i class="fas fa-info-circle"></i> Valores estimados com base em médias de mercado. Os valores reais podem variar conforme acordos e regulamentação.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Segmentos -->
+            <section id="streaming" class="section">
+                <h2><i class="fas fa-headphones"></i>Streaming Musical</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fab fa-spotify"></i>Plataformas Digitais</h3>
+                        <div class="percentage">~0,003-0,005</div>
+                        <p><strong>Por stream</strong></p>
+                        <p>As plataformas de streaming pagam valores que variam conforme acordos comerciais e região de reprodução.</p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Spotify, Apple Music, Deezer, etc.</li>
+                            <li><i class="fas fa-check"></i>Pagamento por stream individual</li>
+                            <li><i class="fas fa-check"></i>Valores variam por país e assinatura</li>
+                            <li><i class="fas fa-check"></i>Mínimo de 30 segundos reproduzidos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="radio-tv" class="section">
+                <h2><i class="fas fa-broadcast-tower"></i>Rádio & TV</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-radio"></i>Rádio</h3>
+                        <div class="percentage">35%</div>
+                        <p><strong>Do total arrecadado</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Cobrança sobre faturamento da emissora</li>
+                            <li><i class="fas fa-check"></i>Valores variam por porte e localização</li>
+                            <li><i class="fas fa-check"></i>Fiscalização de playlist obrigatória</li>
+                            <li><i class="fas fa-check"></i>Pagamento mensal ao ECAD</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="segment-card">
+                        <h3><i class="fas fa-tv"></i>TV Aberta e Por Assinatura</h3>
+                        <div class="percentage">30%</div>
+                        <p><strong>Do total arrecadado</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Base de cálculo sobre receita bruta</li>
+                            <li><i class="fas fa-check"></i>Novelas, programas, vinhetas</li>
+                            <li><i class="fas fa-check"></i>Relatório de uso trimestral</li>
+                            <li><i class="fas fa-check"></i>Percentual fixo por tipo de emissora</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="shows" class="section">
+                <h2><i class="fas fa-music"></i>Shows & Eventos</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-ticket-alt"></i>Shows Públicos</h3>
+                        <div class="percentage">20%</div>
+                        <p><strong>Do total arrecadado</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>5% a 10% da renda bruta do evento</li>
+                            <li><i class="fas fa-check"></i>Declaração prévia obrigatória</li>
+                            <li><i class="fas fa-check"></i>Pagamento antes da realização</li>
+                            <li><i class="fas fa-check"></i>Setlist deve ser informado</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="estabelecimentos" class="section">
+                <h2><i class="fas fa-store"></i>Estabelecimentos Comerciais</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-shopping-cart"></i>Comércio</h3>
+                        <div class="percentage">12%</div>
+                        <p><strong>Do total arrecadado</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Restaurantes, bares, lojas</li>
+                            <li><i class="fas fa-check"></i>Valor fixo mensal por m²</li>
+                            <li><i class="fas fa-check"></i>Varia conforme categoria do estabelecimento</li>
+                            <li><i class="fas fa-check"></i>Licença anual renovável</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cinema" class="section">
+                <h2><i class="fas fa-film"></i>Cinema & Audiovisual</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-video"></i>Sincronização</h3>
+                        <div class="percentage">Negociável</div>
+                        <p><strong>Por obra/projeto</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Filmes, séries, comerciais</li>
+                            <li><i class="fas fa-check"></i>Negociação direta com titulares</li>
+                            <li><i class="fas fa-check"></i>Valores variam por tipo de uso</li>
+                            <li><i class="fas fa-check"></i>Contratos específicos por projeto</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="redes-sociais" class="section">
+                <h2><i class="fas fa-share-alt"></i>Redes Sociais</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fab fa-youtube"></i>YouTube, TikTok, Meta</h3>
+                        <div class="percentage">3%</div>
+                        <p><strong>Do total arrecadado</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Acordos diretos com plataformas</li>
+                            <li><i class="fas fa-check"></i>Content ID e sistemas de reconhecimento</li>
+                            <li><i class="fas fa-check"></i>Valores por visualização/uso</li>
+                            <li><i class="fas fa-check"></i>Crescente importância no mercado</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="telefonia" class="section">
+                <h2><i class="fas fa-phone"></i>Telefonia</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-mobile-alt"></i>Toques e Espera</h3>
+                        <div class="percentage">Valor fixo</div>
+                        <p><strong>Por download/assinatura</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Ringtones, música de espera</li>
+                            <li><i class="fas fa-check"></i>Acordo com operadoras</li>
+                            <li><i class="fas fa-check"></i>Percentual sobre vendas</li>
+                            <li><i class="fas fa-check"></i>Relatórios mensais de uso</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sonorizacao" class="section">
+                <h2><i class="fas fa-volume-up"></i>Sonorização Ambiental</h2>
+                <div class="segments-grid">
+                    <div class="segment-card">
+                        <h3><i class="fas fa-building"></i>Espaços Públicos</h3>
+                        <div class="percentage">Licença anual</div>
+                        <p><strong>Por local</strong></p>
+                        <ul class="rules-list">
+                            <li><i class="fas fa-check"></i>Academias, clínicas, escritórios</li>
+                            <li><i class="fas fa-check"></i>Valor fixo conforme categoria</li>
+                            <li><i class="fas fa-check"></i>Renovação anual obrigatória</li>
+                            <li><i class="fas fa-check"></i>Fiscalização periódica</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="section" style="text-align: center; margin-top: 5rem;">
+                <h2 style="justify-content: center;"><i class="fas fa-rocket"></i>Precisa de Ajuda com Seus Dados?</h2>
+                <p style="max-width: 700px; margin: 0 auto 2rem;">A Figa desenvolve sistemas avançados para análise, cruzamento de dados e gestão inteligente de direitos autorais. Transforme seus relatórios em insights claros e acionáveis.</p>
+                <a href="https://wa.me/5521991966325" class="cta-button" style="font-size: 1.2rem; padding: 1.25rem 3rem;">
+                    <i class="fab fa-whatsapp"></i>Fale com Nossa Equipe
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Menu Hamburguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Sidebar Navigation
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Intersection Observer para sidebar
+        const sections = document.querySelectorAll('.section');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '-100px 0px -66%',
+            threshold: 0
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    sidebarLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+        
+        sections.forEach(section => {
+            if (section.id) {
+                observer.observe(section);
+            }
+        });
+
+        // Simulador
+        function calcularSimulacao() {
+            const segmento = document.getElementById('segmento').value;
+            const execucoes = parseFloat(document.getElementById('execucoes').value);
+            const participacao = parseFloat(document.getElementById('participacao').value);
+            
+            if (!segmento || !execucoes || !participacao) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+            
+            // Valores médios por segmento baseados em regulamentos (estimativas educacionais)
+            // Estes valores variam conforme regras específicas de cada segmento
+            const valoresPorSegmento = {
+                streaming: 0.004,        // Por execução (varia por plataforma e tipo)
+                radio: 0.50,             // Por execução (varia por horário e tipo de rádio)
+                tv: 2.00,                // Por execução (varia por horário e tipo de programa)
+                show: 5.00,              // Por execução (varia por tamanho do evento)
+                estabelecimento: 0.15,   // Por execução (varia por tamanho do estabelecimento)
+                cinema: 10.00,           // Por execução (varia por bilheteria)
+                sincronizacao: 50.00,    // Por uso (varia por tipo de mídia e duração)
+                digital_publico: 0.30    // Por execução (varia por plataforma)
+            };
+            
+            const valorPorExecucao = valoresPorSegmento[segmento] || 0;
+            const valorTotal = execucoes * valorPorExecucao;
+            const suaParte = valorTotal * (participacao / 100);
+            
+            // Exibir resultados
+            document.getElementById('valorTotal').textContent = `R$ ${valorTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('suaParte').textContent = `R$ ${suaParte.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            document.getElementById('valorPorExecucao').textContent = `R$ ${valorPorExecucao.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 4})}`;
+            
+            document.getElementById('resultsPanel').classList.add('active');
+        }
+
+        // Informações contextuais por segmento
+        function mostrarInfoSegmento() {
+            const segmento = document.getElementById('segmento').value;
+            const infoBox = document.getElementById('infoSegmento');
+            const infoText = infoBox.querySelector('p');
+            const labelExecucoes = document.getElementById('labelExecucoes');
+            const helpExecucoes = document.getElementById('helpExecucoes');
+            
+            const infos = {
+                streaming: {
+                    texto: '📊 <strong>Streaming:</strong> Valores variam por plataforma (Spotify, Deezer, Apple Music). A arrecadação é proporcional ao número de streams e ao tipo de assinatura do usuário (free/premium).',
+                    label: 'Número de Streams',
+                    help: 'Ex: 100.000 streams'
+                },
+                radio: {
+                    texto: '📻 <strong>Rádio:</strong> Valores variam por horário (prime time ou madrugada), tipo de emissora (comercial/comunitária) e alcance da rádio conforme regulamento.',
+                    label: 'Número de Execuções',
+                    help: 'Ex: 500 execuções no mês'
+                },
+                tv: {
+                    texto: '📺 <strong>TV:</strong> Valores variam conforme horário de exibição, tipo de programa (novela, filme, comercial) e audiência da emissora segundo regulamento.',
+                    label: 'Número de Exibições',
+                    help: 'Ex: 30 exibições'
+                },
+                show: {
+                    texto: '🎤 <strong>Shows:</strong> Valores variam pelo porte do evento (pequeno/médio/grande), número de ingressos vendidos e tipo de local conforme regulamento ECAD.',
+                    label: 'Número de Execuções',
+                    help: 'Ex: 20 músicas executadas'
+                },
+                estabelecimento: {
+                    texto: '🏪 <strong>Estabelecimentos:</strong> Valores baseados no tamanho, tipo do estabelecimento (restaurante, academia, loja) e frequência de execução musical.',
+                    label: 'Execuções Estimadas/Mês',
+                    help: 'Ex: 5.000 execuções mensais'
+                },
+                cinema: {
+                    texto: '🎬 <strong>Cinema:</strong> Valores variam pela bilheteria do filme, número de salas, duração da música e tipo de uso (tema, trilha, créditos).',
+                    label: 'Número de Sessões',
+                    help: 'Ex: 1.000 sessões'
+                },
+                sincronizacao: {
+                    texto: '🎞️ <strong>Sincronização:</strong> Uso de música em propaganda, filme, série ou jogo. Valores variam por tipo de mídia, duração, território e exclusividade.',
+                    label: 'Número de Usos',
+                    help: 'Ex: 1 uso em comercial de TV'
+                },
+                digital_publico: {
+                    texto: '🌐 <strong>Digital Público:</strong> Uso em plataformas digitais públicas (YouTube, TikTok). Valores variam por visualizações, monetização e tipo de conteúdo.',
+                    label: 'Número de Visualizações',
+                    help: 'Ex: 50.000 views'
+                }
+            };
+            
+            if (segmento && infos[segmento]) {
+                infoText.innerHTML = infos[segmento].texto;
+                labelExecucoes.textContent = infos[segmento].label;
+                helpExecucoes.textContent = infos[segmento].help;
+                infoBox.style.display = 'block';
+            } else {
+                infoBox.style.display = 'none';
+                labelExecucoes.textContent = 'Volume de Execuções';
+                helpExecucoes.textContent = 'Ex: 10.000 execuções';
+            }
+            
+            // Limpar resultados
+            document.getElementById('resultsPanel').classList.remove('active');
+        }
+        
+        // Limpar resultados ao mudar segmento
+        document.getElementById('segmento').addEventListener('change', mostrarInfoSegmento);
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

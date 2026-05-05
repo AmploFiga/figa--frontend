@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes e Parceiros - Figa | Confiança e Resultados</title>
+    <meta name="description" content="Conheça nossos clientes e parceiros. A Figa atende artistas, compositores e associações que confiam em nossa tecnologia.">
+    <meta name="keywords" content="clientes figa, parceiros, SBACEM, direitos autorais, música">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #C4C4C4;
+            --preto: #0A0A0A;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--verde-esmeralda);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lima-neon);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .logo i {
+            color: var(--verde-esmeralda);
+            margin-right: 0.5rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lima-neon);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--lima-neon);
+        }
+        
+        .cta-button {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.3);
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--lima-neon);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-section .subtitle {
+            font-size: 1.5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 5rem;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .section p.intro {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            color: var(--cinza);
+        }
+        
+        /* Featured Client */
+        .featured-client {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.15), rgba(183, 240, 0, 0.1));
+            border: 3px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 4rem 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-client::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(183, 240, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .featured-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .featured-logo {
+            text-align: center;
+        }
+        
+        .featured-logo img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(28, 181, 163, 0.3));
+        }
+        
+        .logo-placeholder {
+            background: rgba(246, 247, 249, 0.1);
+            border: 3px dashed var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .logo-placeholder i {
+            font-size: 5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1rem;
+        }
+        
+        .logo-placeholder h3 {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo-placeholder p {
+            color: var(--cinza);
+            font-size: 1.1rem;
+        }
+        
+        .featured-info h3 {
+            font-size: 2.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+        }
+        
+        .featured-info p {
+            font-size: 1.2rem;
+            color: var(--off-white);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .featured-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            background: rgba(14, 42, 71, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid rgba(28, 181, 163, 0.3);
+            text-align: center;
+        }
+        
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--verde-esmeralda);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .stat-item .label {
+            color: var(--cinza);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Clients Grid */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .client-card {
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.1), rgba(14, 42, 71, 0.8));
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .client-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--verde-esmeralda), var(--lima-neon));
+        }
+        
+        .client-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--lima-neon);
+            box-shadow: 0 20px 50px rgba(28, 181, 163, 0.3);
+        }
+        
+        .client-icon {
+            font-size: 4rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1.5rem;
+        }
+        
+        .client-card h3 {
+            font-size: 1.8rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+        }
+        
+        .client-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin-top: 5rem;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background: rgba(28, 181, 163, 0.05);
+            border-left: 4px solid var(--verde-esmeralda);
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .testimonial-card .quote-icon {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--off-white);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--verde-esmeralda), var(--lima-neon));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+        }
+        
+        .author-info h4 {
+            color: var(--lima-neon);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            color: var(--cinza);
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(28, 181, 163, 0.15), rgba(183, 240, 0, 0.1));
+            border-radius: 20px;
+            margin-top: 5rem;
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--cinza);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        .cta-section .cta-button {
+            font-size: 1.3rem;
+            padding: 1.25rem 3rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(14, 42, 71, 0.98);
+                width: 100%;
+                padding: 2rem;
+                gap: 1rem;
+                transition: left 0.3s ease;
+                border-bottom: 2px solid var(--verde-esmeralda);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .featured-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .clients-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>Figa
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="clientes.html" class="active">Clientes</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero-section">
+            <h1>Clientes e Parceiros</h1>
+            <p class="subtitle">Confiança, Tecnologia e Resultados</p>
+            <p>A Figa tem orgulho de trabalhar com artistas, compositores e associações que confiam em nossa tecnologia para trazer clareza e inteligência ao mundo dos direitos autorais.</p>
+        </section>
+
+        <!-- Featured Client: SBACEM -->
+        <section class="section">
+            <h2>Parceiro Destaque</h2>
+            <div class="featured-client">
+                <div class="featured-content">
+                    <div class="featured-logo">
+                        <div class="logo-placeholder">
+                            <i class="fas fa-music"></i>
+                            <h3>SBACEM</h3>
+                            <p>Sociedade Brasileira de Autores, Compositores e Escritores de Música</p>
+                        </div>
+                    </div>
+                    <div class="featured-info">
+                        <h3>SBACEM Digital</h3>
+                        <p>A <strong>SBACEM</strong> (Sociedade Brasileira de Autores, Compositores e Escritores de Música) é uma das principais associações de gestão coletiva de direitos autorais do Brasil, representando milhares de compositores e autores musicais.</p>
+                        <p>A parceria com a Figa desenvolveu o <strong>SBACEM Digital</strong>, um sistema avançado de visualização de dados que permite aos filiados:</p>
+                        <ul style="color: var(--off-white); margin: 1.5rem 0; line-height: 2;">
+                            <li><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Visualizar dados de arrecadação em tempo real</li>
+                            <li><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Dashboard interativo com gráficos e métricas</li>
+                            <li><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Cruzamento automático de dados de múltiplas fontes</li>
+                            <li><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Relatórios detalhados por obra e período</li>
+                            <li><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Transparência total no processo de distribuição</li>
+                        </ul>
+                        <div class="featured-stats">
+                            <div class="stat-item">
+                                <div class="number">1952</div>
+                                <div class="label">Fundação</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="number">+70</div>
+                                <div class="label">Anos de História</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="number">+5k</div>
+                                <div class="label">Filiados</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="number">100%</div>
+                                <div class="label">Transparência</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Types -->
+        <section class="section">
+            <h2>Nossos Clientes</h2>
+            <p class="intro">Atendemos diferentes perfis do mercado musical com soluções tecnológicas personalizadas.</p>
+            
+            <div class="clients-grid">
+                <div class="client-card">
+                    <i class="fas fa-user-tie client-icon"></i>
+                    <h3>Artistas e Compositores</h3>
+                    <p>Profissionais da música que buscam entender e maximizar seus direitos autorais através de dados claros e análises inteligentes.</p>
+                </div>
+                
+                <div class="client-card">
+                    <i class="fas fa-users client-icon"></i>
+                    <h3>Associações</h3>
+                    <p>Entidades de gestão coletiva que precisam de tecnologia para otimizar processos e oferecer transparência aos filiados.</p>
+                </div>
+                
+                <div class="client-card">
+                    <i class="fas fa-building client-icon"></i>
+                    <h3>Editoras Musicais</h3>
+                    <p>Empresas que gerenciam catálogos musicais e precisam de ferramentas robustas para análise e cruzamento de dados.</p>
+                </div>
+                
+                <div class="client-card">
+                    <i class="fas fa-chart-line client-icon"></i>
+                    <h3>Gestores de Catálogo</h3>
+                    <p>Profissionais que administram múltiplas obras e necessitam de visão consolidada e relatórios detalhados.</p>
+                </div>
+                
+                <div class="client-card">
+                    <i class="fas fa-handshake client-icon"></i>
+                    <h3>Produtores Musicais</h3>
+                    <p>Produtores que participam dos royalties e querem acompanhar seus direitos de forma organizada e eficiente.</p>
+                </div>
+                
+                <div class="client-card">
+                    <i class="fas fa-microphone client-icon"></i>
+                    <h3>Intérpretes</h3>
+                    <p>Artistas que executam obras e buscam clareza sobre direitos conexos e participações em gravações.</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2>Junte-se aos Nossos Clientes</h2>
+            <p>Faça parte do grupo de profissionais que escolheram clareza, tecnologia e resultados para seus direitos autorais.</p>
+            <a href="https://wa.me/5521991966325" class="cta-button">
+                <i class="fab fa-whatsapp"></i>Fale Conosco Agora
+            </a>
+        </section>
+    </div>
+
+    <script>
+        // Menu Hamburguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

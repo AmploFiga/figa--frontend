@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entenda como funcionam os royalties no mercado digital: streaming, downloads, redes sociais e plataformas musicais">
+    <meta name="keywords" content="royalties digitais, streaming, spotify, apple music, youtube, tiktok, direitos autorais digitais">
+    <title>Mercado Digital & Royalties - Figa</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #707A8A;
+            --preto: #0B0D10;
+        }
+        
+        [data-theme="light"] {
+            --primary: #0F172A;
+            --secondary: #0891B2;
+            --accent: #84CC16;
+            --background: #FFFFFF;
+            --surface: #F8FAFC;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #E2E8F0;
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0891B2;
+            --lima-neon: #84CC16;
+            --off-white: #0F172A;
+            --cinza: #475569;
+            --preto: #0F172A;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #000000;
+            --secondary: #06B6D4;
+            --accent: #A3E635;
+            --background: #000000;
+            --surface: #0A0A0A;
+            --text-primary: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --border: #27272A;
+            --azul-petroleo: #000000;
+            --verde-esmeralda: #06B6D4;
+            --lima-neon: #A3E635;
+            --off-white: #FAFAFA;
+            --cinza: #A1A1AA;
+            --preto: #000000;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--off-white);
+            background: var(--azul-petroleo);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(14, 42, 71, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--verde-esmeralda);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--off-white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--verde-esmeralda);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--verde-esmeralda);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--verde-esmeralda);
+        }
+        
+        .nav-cta {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .nav-cta:hover {
+            background: var(--lima-neon);
+        }
+        
+        .nav-cta::after {
+            display: none;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--verde-esmeralda);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: rgba(26, 35, 50, 0.5);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        /* HERO */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--azul-petroleo) 0%, #0a1f35 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 span {
+            color: var(--lima-neon);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--cinza);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* STATS BANNER */
+        .stats-banner {
+            background: linear-gradient(135deg, var(--verde-esmeralda) 0%, var(--lima-neon) 100%);
+            padding: 60px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-box {
+            color: var(--azul-petroleo);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* CONTENT */
+        .content-section {
+            padding: 80px 0;
+            background: #0a1f35;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--cinza);
+            line-height: 1.8;
+            margin-bottom: 60px;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* PLATAFORMAS */
+        .plataformas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .plataforma-card {
+            background: rgba(28, 181, 163, 0.05);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .plataforma-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(28, 181, 163, 0.3);
+            border-color: var(--lima-neon);
+        }
+        
+        .plataforma-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .plataforma-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--verde-esmeralda);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--azul-petroleo);
+        }
+        
+        .plataforma-card h3 {
+            color: var(--verde-esmeralda);
+            font-size: 1.8rem;
+        }
+        
+        .plataforma-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .royalty-value {
+            background: rgba(183, 240, 0, 0.1);
+            border: 1px solid var(--lima-neon);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .royalty-value strong {
+            color: var(--lima-neon);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.1rem;
+        }
+        
+        .plataforma-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .plataforma-card li {
+            color: var(--cinza);
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .plataforma-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--lima-neon);
+            font-weight: bold;
+        }
+        
+        /* TIPOS DE ROYALTIES */
+        .tipos-section {
+            background: var(--azul-petroleo);
+            padding: 80px 0;
+        }
+        
+        .tipos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .tipo-card {
+            background: rgba(183, 240, 0, 0.05);
+            border: 2px solid var(--lima-neon);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .tipo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(183, 240, 0, 0.3);
+        }
+        
+        .tipo-card h3 {
+            color: var(--lima-neon);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .tipo-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .tipo-icon {
+            font-size: 3rem;
+            color: var(--lima-neon);
+            margin-bottom: 20px;
+        }
+        
+        /* PROCESSO */
+        .processo-section {
+            background: #0a1f35;
+            padding: 80px 0;
+        }
+        
+        .processo-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .processo-step {
+            background: rgba(28, 181, 163, 0.05);
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .processo-step:hover {
+            transform: translateY(-10px);
+            border-color: var(--lima-neon);
+        }
+        
+        .processo-number {
+            width: 60px;
+            height: 60px;
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .processo-step h4 {
+            color: var(--verde-esmeralda);
+            margin-bottom: 15px;
+        }
+        
+        .processo-step p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+        
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--verde-esmeralda) 0%, var(--lima-neon) 100%);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            color: var(--azul-petroleo);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--azul-petroleo);
+            margin-bottom: 40px;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 50px;
+            background: var(--azul-petroleo);
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(14, 42, 71, 0.5);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--preto);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            color: var(--verde-esmeralda);
+            margin-bottom: 20px;
+        }
+        
+        .footer-section a {
+            color: var(--cinza);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--verde-esmeralda);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(112, 122, 138, 0.2);
+            color: var(--cinza);
+        }
+        
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(14, 42, 71, 0.98);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 50px 20px;
+                transition: left 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">
+                    <i class="fas fa-hand-rock"></i>
+                </div>
+                <span>Figa</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="https://wa.me/5521991966325" class="nav-cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contato
+                </a></li>
+            </ul>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Mercado Digital & <span>Royalties</span></h1>
+            <p>Entenda como funcionam os royalties no mundo digital: streaming, downloads, redes sociais e plataformas musicais</p>
+        </div>
+    </section>
+    
+
+    
+    <!-- PLATAFORMAS -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Principais Plataformas Digitais</h2>
+            <p class="intro-text">
+                Cada plataforma digital possui seu próprio modelo de pagamento de royalties. Conheça como funcionam as principais:
+            </p>
+            
+            <div class="plataformas-grid">
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fab fa-spotify"></i>
+                        </div>
+                        <h3>Spotify</h3>
+                    </div>
+                    <p>Maior plataforma de streaming por assinatura do mundo, com modelo de pagamento por stream.</p>
+                    
+                    <ul>
+                        <li>Pagamento proporcional ao número de streams</li>
+                        <li>Modelo pro-rata (pool de receitas)</li>
+                        <li>Relatórios mensais detalhados</li>
+                        <li>Spotify for Artists para análise</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h3>Apple Music</h3>
+                    </div>
+                    <p>Serviço de streaming da Apple com foco em qualidade de áudio e pagamento justo aos artistas.</p>
+                    
+                    <ul>
+                        <li>Pagamento por stream competitivo</li>
+                        <li>Áudio de alta qualidade (Lossless)</li>
+                        <li>Integração com ecossistema Apple</li>
+                        <li>Apple Music for Artists</li>
+                        <li>Relatórios detalhados de analytics</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <h3>YouTube</h3>
+                    </div>
+                    <p>Maior plataforma de vídeos do mundo, com YouTube Music e sistema de Content ID para proteção.</p>
+                    
+                    <div class="royalty-value">
+                        <strong>Pagamento médio:</strong> $0,001 - $0,003 por visualização
+                    </div>
+                    
+                    <ul>
+                        <li>Royalties de execução pública + sincronização</li>
+                        <li>Content ID para identificação automática</li>
+                        <li>YouTube Music separado do YouTube</li>
+                        <li>Monetização por anúncios</li>
+                        <li>YouTube Studio para analytics</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fab fa-amazon"></i>
+                        </div>
+                        <h3>Amazon Music</h3>
+                    </div>
+                    <p>Serviço de streaming da Amazon integrado ao ecossistema Prime e dispositivos Alexa.</p>
+                    
+                    <div class="royalty-value">
+                        <strong>Pagamento médio:</strong> $0,004 - $0,007 por stream
+                    </div>
+                    
+                    <ul>
+                        <li>Amazon Music Unlimited e Prime Music</li>
+                        <li>Integração com Alexa e dispositivos Echo</li>
+                        <li>HD e Ultra HD disponíveis</li>
+                        <li>Crescimento acelerado de usuários</li>
+                        <li>Amazon Music for Artists</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Deezer</h3>
+                    </div>
+                    <p>Plataforma francesa com foco em descoberta musical e pagamento centrado no usuário (UCPS).</p>
+                    
+                    <div class="royalty-value">
+                        <strong>Pagamento médio:</strong> $0,005 - $0,008 por stream
+                    </div>
+                    
+                    <ul>
+                        <li>Modelo User-Centric Payment System (UCPS)</li>
+                        <li>Pagamento baseado no que cada usuário ouve</li>
+                        <li>Mais justo para artistas de nicho</li>
+                        <li>Presença forte na Europa e Brasil</li>
+                        <li>Deezer for Creators</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-header">
+                        <div class="plataforma-icon">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+                        <h3>TikTok</h3>
+                    </div>
+                    <p>Rede social de vídeos curtos que se tornou uma das principais formas de descoberta musical.</p>
+                    
+                    <div class="royalty-value">
+                        <strong>Pagamento:</strong> Licenciamento por uso
+                    </div>
+                    
+                    <ul>
+                        <li>Acordos de licenciamento com gravadoras</li>
+                        <li>Pagamento por número de vídeos criados</li>
+                        <li>Descoberta viral de músicas</li>
+                        <li>Impacto direto em charts globais</li>
+                        <li>TikTok for Artists</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TIPOS DE ROYALTIES DIGITAIS -->
+    <section class="tipos-section">
+        <div class="container">
+            <h2 class="section-title">Tipos de Royalties Digitais</h2>
+            
+            <div class="tipos-grid">
+                <div class="tipo-card">
+                    <i class="fas fa-headphones tipo-icon"></i>
+                    <h3>Royalties de Streaming</h3>
+                    <p><strong>Execução Pública Digital</strong></p>
+                    <p>Gerados cada vez que sua música é transmitida (streamed) em plataformas como Spotify, Apple Music, Deezer, etc.</p>
+                    <ul>
+                        <li>Pagamento por stream individual</li>
+                        <li>Divisão entre compositores e gravadoras</li>
+                        <li>Calculado mensalmente</li>
+                        <li>Varia por plataforma e país</li>
+                    </ul>
+                </div>
+                
+                <div class="tipo-card">
+                    <i class="fas fa-download tipo-icon"></i>
+                    <h3>Royalties de Download</h3>
+                    <p><strong>Direitos Mecânicos Digitais</strong></p>
+                    <p>Pagos quando alguém compra sua música para download permanente (iTunes, Amazon, Google Play).</p>
+                    <ul>
+                        <li>Valor fixo por download</li>
+                        <li>Geralmente 9,1 centavos (USD) por faixa</li>
+                        <li>Pagamento único por compra</li>
+                        <li>Mercado em declínio vs streaming</li>
+                    </ul>
+                </div>
+                
+                <div class="tipo-card">
+                    <i class="fas fa-video tipo-icon"></i>
+                    <h3>Royalties de Vídeo</h3>
+                    <p><strong>Sincronização + Execução Pública</strong></p>
+                    <p>Gerados quando sua música é usada em vídeos no YouTube, TikTok, Instagram, Facebook.</p>
+                    <ul>
+                        <li>Content ID no YouTube</li>
+                        <li>Monetização por anúncios</li>
+                        <li>Licenciamento de uso</li>
+                        <li>Crescimento exponencial</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PROCESSO -->
+    <section class="processo-section">
+        <div class="container">
+            <h2 class="section-title">Como Funciona o Processo de Pagamento</h2>
+            
+            <div class="processo-flow">
+                <div class="processo-step">
+                    <div class="processo-number">1</div>
+                    <h4>Upload & Distribuição</h4>
+                    <p>Sua música é enviada às plataformas através de distribuidoras digitais</p>
+                </div>
+                
+                <div class="processo-step">
+                    <div class="processo-number">2</div>
+                    <h4>Identificação</h4>
+                    <p>Plataformas identificam a música através de ISRC e metadados</p>
+                </div>
+                
+                <div class="processo-step">
+                    <div class="processo-number">3</div>
+                    <h4>Streams & Plays</h4>
+                    <p>Usuários ouvem sua música gerando streams/plays contabilizados</p>
+                </div>
+                
+                <div class="processo-step">
+                    <div class="processo-number">4</div>
+                    <h4>Cálculo de Royalties</h4>
+                    <p>Plataforma calcula valores baseado em modelo de negócio</p>
+                </div>
+                
+                <div class="processo-step">
+                    <div class="processo-number">5</div>
+                    <h4>Pagamento à Distribuidora</h4>
+                    <p>Plataforma paga à distribuidora digital mensalmente</p>
+                </div>
+                
+                <div class="processo-step">
+                    <div class="processo-number">6</div>
+                    <h4>Repasse ao Artista</h4>
+                    <p>Distribuidora repassa ao artista após descontos contratuais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Monitoramento Sistêmico -->
+    <section style="padding: 5rem 0; background: linear-gradient(135deg, rgba(28, 181, 163, 0.05), rgba(183, 240, 0, 0.05));">
+        <div class="container">
+            <h2 class="section-title">Monitoramento Sistêmico Figa</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; font-size: 1.15rem; color: var(--cinza);">A Figa oferece sistemas avançados de monitoramento e análise de royalties digitais. Nossa tecnologia cruza dados de múltiplas plataformas para garantir que você receba todos os valores devidos.</p>
+            
+            <div class="plataformas-grid">
+                <div class="plataforma-card">
+                    <div class="plataforma-icon">
+                        <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--verde-esmeralda);"></i>
+                    </div>
+                    <h3>Dashboard em Tempo Real</h3>
+                    <p>Visualize seus dados de todas as plataformas em um único painel interativo</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Consolidation automática de relatórios</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Gráficos e métricas vis
+
+uais</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Comparação entre plataformas</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-icon">
+                        <i class="fas fa-exchange-alt" style="font-size: 3rem; color: var(--verde-esmeralda);"></i>
+                    </div>
+                    <h3>Cruzamento de Dados</h3>
+                    <p>Identificamos inconsistências e valores não pagos automaticamente</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Matching de streams por ISRC</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Detecção de divergências</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Alertas automáticos</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-icon">
+                        <i class="fas fa-plug" style="font-size: 3rem; color: var(--verde-esmeralda);"></i>
+                    </div>
+                    <h3>Integrações API</h3>
+                    <p>Conexão direta com APIs das principais plataformas e distribuidoras</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Coleta automática de dados</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Atualização em tempo real</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Segurança e criptografia</li>
+                    </ul>
+                </div>
+                
+                <div class="plataforma-card">
+                    <div class="plataforma-icon">
+                        <i class="fas fa-file-invoice-dollar" style="font-size: 3rem; color: var(--verde-esmeralda);"></i>
+                    </div>
+                    <h3>Relatórios Inteligentes</h3>
+                    <p>Análises profundas com insights acionáveis para maximizar ganhos</p>
+                    <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Análise por obra, região, período</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Identificação de oportunidades</li>
+                        <li style="padding: 0.5rem 0; color: var(--off-white);"><i class="fas fa-check" style="color: var(--lima-neon); margin-right: 0.5rem;"></i>Exportação Excel, PDF, CSV</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: rgba(28, 181, 163, 0.1); border-left: 4px solid var(--verde-esmeralda); padding: 2rem; border-radius: 10px; margin-top: 4rem; text-align: center;">
+                <h4 style="color: var(--lima-neon); margin-bottom: 1rem;">
+                    <i class="fas fa-microchip"></i> Conheça Nossa Plataforma Completa
+                </h4>
+                <p style="color: var(--off-white); line-height: 1.8; font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    A Figa oferece uma plataforma completa de gestão de dados e royalties musicais com tecnologia de ponta, governança LGPD e equipe própria especializada.
+                </p>
+                <a href="sistemas.html" style="display: inline-block; background: var(--verde-esmeralda); color: var(--preto); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                    <i class="fas fa-arrow-right"></i> Ver Sistemas & Tecnologia
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Otimize seus Royalties Digitais</h2>
+            <p>A Figa garante que sua música esteja corretamente cadastrada e distribuída em todas as plataformas</p>
+            <a href="https://wa.me/5521991966325" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>Fale com um Especialista</span>
+            </a>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Figa</h4>
+                    <p style="color: var(--cinza);">Proteção Inteligente de Direitos Musicais através de Sistemas, Tecnologias e Consultoria.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Portal</h4>
+                    <a href="index.html">Home</a>
+                    <a href="quem-somos.html">Quem Somos</a>
+                    <a href="mercado-digital.html">Mercado Digital</a>
+                    <a href="registro-obras.html">Registro de Obras</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Educação</h4>
+                    <a href="distribuicao.html">Distribuição de Direitos</a>
+                    <a href="arrecadacao.html">Arrecadação</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="https://wa.me/5521991966325" target="_blank">WhatsApp: (21) 99196-6325</a>
+                    <a href="mailto:pedro@amplo.app.br">pedro@amplo.app.br</a>
+                    <a href="https://figa.app.br">figa.app.br</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2026 Figa. Proteção Inteligente de Direitos Musicais.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (mobileMenuToggle && navMenu) {
+            mobileMenuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+        
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
