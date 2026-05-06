@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Figa | Mundo da Música & IA</title>
+    <meta name="description" content="Artigos e insights sobre o mercado da música, inteligência artificial e direitos autorais no Brasil e no mundo.">
+    <meta name="keywords" content="blog música, IA música, mercado musical, direitos autorais, tecnologia musical">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Paleta Premium Figa */
+            --primary: #0A1E35;           /* Azul Marinho Premium */
+            --secondary: #14B8A6;         /* Teal Moderno */
+            --accent: #A3E635;            /* Lima Vibrante */
+            --background: #0F1419;        /* Preto Suave */
+            --surface: #1A2332;           /* Cinza Azulado */
+            --text-primary: #F8FAFC;      /* Branco Suave */
+            --text-secondary: #94A3B8;    /* Cinza Claro */
+            --border: #334155;            /* Borda Sutil */
+        }
+        
+        /* Light Theme */
+        [data-theme="light"] {
+            --primary: #1E293B;
+            --secondary: #0EA5E9;
+            --accent: #10B981;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #CBD5E1;
+        }
+        
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary: #F8FAFC;
+            --secondary: #22D3EE;
+            --accent: #A3E635;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+        }
+        
+        /* Jornal Theme - Otimizado para leitura */
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: all 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Modern Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 30, 53, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0;
+        }
+        
+        [data-theme="light"] nav {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] nav {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        [data-theme="jornal"] nav {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 2px solid #E5E5E5;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--text-primary);
+            background: var(--surface);
+        }
+        
+        .nav-menu a.active {
+            color: var(--accent);
+            background: rgba(163, 230, 53, 0.1);
+        }
+        
+        /* Theme Switcher */
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: var(--surface);
+            padding: 0.25rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            background: var(--secondary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+        }
+        
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            margin: 5rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-title span {
+            color: var(--accent);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(20, 184, 166, 0.15);
+        }
+        
+        .category-card:hover::before {
+            opacity: 1;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .category-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .category-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-topics {
+            list-style: none;
+        }
+        
+        .category-topics li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .category-topics li:last-child {
+            border-bottom: none;
+        }
+        
+        .category-topics li:hover {
+            color: var(--accent);
+            padding-left: 0.5rem;
+        }
+        
+        .category-topics li i {
+            color: var(--secondary);
+            font-size: 0.75rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(163, 230, 53, 0.1);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        /* Coming Soon */
+        .coming-soon {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 5rem 0;
+        }
+        
+        .coming-soon i {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .coming-soon h2 {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .coming-soon p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--surface), var(--primary));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin: 5rem 0;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--background);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent);
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(163, 230, 53, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--surface);
+                width: 100%;
+                padding: 2rem;
+                gap: 0.5rem;
+                transition: left 0.3s ease;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-shield-alt"></i>Figa
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Blog Figa</h1>
+            <p class="subtitle">Insights sobre Música, Tecnologia & Inteligência Artificial</p>
+            <p>Explore artigos, análises e tendências do mercado musical no Brasil e no mundo. Entenda como a IA está transformando a indústria e os direitos autorais.</p>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <h2 class="section-title">Categorias de <span>Conteúdo</span></h2>
+            
+            <div class="categories-grid">
+                <!-- Mercado Musical Brasil -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Mercado Musical Brasil</h3>
+                    <p>Análises sobre o mercado brasileiro de música, tendências de consumo, dados de streaming e crescimento do setor.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Faturamento e crescimento anual</li>
+                        <li><i class="fas fa-circle"></i>Plataformas de streaming no Brasil</li>
+                        <li><i class="fas fa-circle"></i>Consumo de música digital</li>
+                        <li><i class="fas fa-circle"></i>Principais artistas e tendências</li>
+                        <li><i class="fas fa-circle"></i>Mercado independente</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+
+                <!-- Mercado Musical Global -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Mercado Musical Global</h3>
+                    <p>Panorama internacional da indústria musical, principais mercados, dados globais e comparações entre países.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Mercado global de streaming</li>
+                        <li><i class="fas fa-circle"></i>Principais mercados (EUA, Europa, Ásia)</li>
+                        <li><i class="fas fa-circle"></i>Tendências mundiais</li>
+                        <li><i class="fas fa-circle"></i>Comparativos e benchmarks</li>
+                        <li><i class="fas fa-circle"></i>Mercados emergentes</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+
+                <!-- IA na Música -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>IA na Música</h3>
+                    <p>Como a inteligência artificial está transformando a criação, produção, distribuição e consumo de música.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Ferramentas de criação com IA</li>
+                        <li><i class="fas fa-circle"></i>IA generativa e composição</li>
+                        <li><i class="fas fa-circle"></i>Masterização automática</li>
+                        <li><i class="fas fa-circle"></i>Personalização de playlists</li>
+                        <li><i class="fas fa-circle"></i>Análise preditiva de hits</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+
+                <!-- Direitos Autorais & IA -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Direitos Autorais & IA</h3>
+                    <p>Questões legais, éticas e regulatórias sobre o uso de IA na música e proteção de direitos autorais.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Legislação e regulamentação</li>
+                        <li><i class="fas fa-circle"></i>Autoria de obras geradas por IA</li>
+                        <li><i class="fas fa-circle"></i>Proteção de voz e imagem</li>
+                        <li><i class="fas fa-circle"></i>Casos judiciais relevantes</li>
+                        <li><i class="fas fa-circle"></i>Debate ético</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+
+                <!-- Tecnologia Musical -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Tecnologia Musical</h3>
+                    <p>Inovações tecnológicas na indústria da música: blockchain, NFTs, Web3, metaverso e novas plataformas.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Blockchain e smart contracts</li>
+                        <li><i class="fas fa-circle"></i>NFTs musicais</li>
+                        <li><i class="fas fa-circle"></i>Música no metaverso</li>
+                        <li><i class="fas fa-circle"></i>Web3 e descentralização</li>
+                        <li><i class="fas fa-circle"></i>Novas plataformas e modelos</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+
+                <!-- Estratégias para Artistas -->
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Estratégias para Artistas</h3>
+                    <p>Dicas práticas, estratégias de marketing, monetização e crescimento para artistas independentes.</p>
+                    <ul class="category-topics">
+                        <li><i class="fas fa-circle"></i>Marketing digital para músicos</li>
+                        <li><i class="fas fa-circle"></i>Estratégias de lançamento</li>
+                        <li><i class="fas fa-circle"></i>Monetização de catálogo</li>
+                        <li><i class="fas fa-circle"></i>Construção de fanbase</li>
+                        <li><i class="fas fa-circle"></i>Gestão de carreira</li>
+                    </ul>
+                    <span class="badge">Em Breve</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coming Soon -->
+        <div class="coming-soon">
+            <i class="fas fa-pencil-alt"></i>
+            <h2>Artigos em Produção</h2>
+            <p>Nossa equipe está preparando conteúdos exclusivos e análises profundas sobre cada uma dessas categorias. Em breve, você terá acesso a insights valiosos sobre o mercado musical e a revolução da IA na música.</p>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <h2>Seja Notificado</h2>
+            <p>Cadastre seu e-mail e seja o primeiro a receber nossos artigos, análises e insights exclusivos.</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="seu@email.com" required>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Inscrever
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Menu Hamburguer
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Newsletter
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Obrigado! Você será notificado em ${email} quando publicarmos novos artigos.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

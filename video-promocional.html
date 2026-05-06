@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vídeo Promocional - Portal Figa</title>
+    <meta name="description" content="Vídeo de divulgação do Portal Figa - Proteção Inteligente de Direitos Musicais">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0A1E35 0%, #14B8A6 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #A3E635;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .video-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-slides {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .slide {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .slide:hover {
+            transform: scale(1.02);
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .slide-info {
+            background: rgba(10, 30, 53, 0.9);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .slide-number {
+            color: #A3E635;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .carousel-section {
+            margin-top: 4rem;
+        }
+
+        .carousel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .carousel-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(163, 230, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .carousel-card:hover {
+            border-color: #A3E635;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(163, 230, 53, 0.3);
+        }
+
+        .carousel-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-label {
+            background: #0A1E35;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .download-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .download-section h2 {
+            color: #A3E635;
+            margin-bottom: 1rem;
+        }
+
+        .download-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #A3E635;
+            color: #0A1E35;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: #8BC629;
+            transform: scale(1.05);
+        }
+
+        .specs {
+            background: rgba(10, 30, 53, 0.5);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .specs h3 {
+            color: #A3E635;
+            margin-bottom: 1rem;
+        }
+
+        .specs ul {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .specs li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .specs li:before {
+            content: "✓";
+            color: #A3E635;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .carousel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-video"></i> Vídeo Promocional FIGA</h1>
+        <p class="subtitle">Material completo de divulgação para redes sociais</p>
+
+        <!-- VÍDEO PROMOCIONAL -->
+        <div class="video-container">
+            <h2 style="color: #A3E635; margin-bottom: 2rem; text-align: center;">
+                <i class="fas fa-play-circle"></i> Sequência de Slides para Vídeo (16:9)
+            </h2>
+            
+            <div class="video-slides">
+                <!-- Slide 1: Abertura -->
+                <div class="slide">
+                    <img src="https://www.genspark.ai/api/files/s/ONRgGFaO?cache_control=3600" alt="Slide 1 - Abertura">
+                    <div class="slide-info">
+                        <div class="slide-number">SLIDE 1 - ABERTURA (0-3s)</div>
+                        <div class="slide-title">Introdução: FIGA - Proteção Inteligente de Direitos Musicais</div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Workflow -->
+                <div class="slide">
+                    <img src="https://www.genspark.ai/api/files/s/jm06Lr5x?cache_control=3600" alt="Slide 2 - Como Trabalhamos">
+                    <div class="slide-info">
+                        <div class="slide-number">SLIDE 2 - PROCESSO (3-6s)</div>
+                        <div class="slide-title">Como Trabalhamos: Diagnóstico → Análise → Implementação → Otimização</div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Dashboard -->
+                <div class="slide">
+                    <img src="https://www.genspark.ai/api/files/s/UdK2PmIU?cache_control=3600" alt="Slide 3 - Sistemas">
+                    <div class="slide-info">
+                        <div class="slide-number">SLIDE 3 - TECNOLOGIA (6-9s)</div>
+                        <div class="slide-title">Dashboards em Tempo Real, Big Data & BI, Cruzamento Inteligente de Dados</div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Simuladores -->
+                <div class="slide">
+                    <img src="https://www.genspark.ai/api/files/s/2nFQHNp1?cache_control=3600" alt="Slide 4 - Simuladores">
+                    <div class="slide-info">
+                        <div class="slide-number">SLIDE 4 - FERRAMENTAS (9-12s)</div>
+                        <div class="slide-title">Simuladores: Quanto Vou Receber + Quanto Vou Pagar</div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: CTA -->
+                <div class="slide">
+                    <img src="https://www.genspark.ai/api/files/s/lHPh7Oyl?cache_control=3600" alt="Slide 5 - Call to Action">
+                    <div class="slide-info">
+                        <div class="slide-number">SLIDE 5 - CALL TO ACTION (12-15s)</div>
+                        <div class="slide-title">Acesse Agora: figa.app.br | WhatsApp | Instagram</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="specs">
+                <h3><i class="fas fa-info-circle"></i> Especificações do Vídeo</h3>
+                <ul>
+                    <li><strong>Formato:</strong> 16:9 (1920x1080px ou 1376x768px)</li>
+                    <li><strong>Duração sugerida:</strong> 15 segundos (3s por slide)</li>
+                    <li><strong>Plataformas:</strong> YouTube, LinkedIn, Facebook, Site</li>
+                    <li><strong>Transições:</strong> Fade ou slide suave entre cenas</li>
+                    <li><strong>Música de fundo:</strong> Instrumental corporativo moderno</li>
+                    <li><strong>Cores principais:</strong> Navy (#0A1E35), Teal (#14B8A6), Lima Neon (#A3E635)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARROSSEL INSTAGRAM -->
+        <div class="carousel-section">
+            <h2 style="color: #A3E635; margin-bottom: 1rem; text-align: center;">
+                <i class="fab fa-instagram"></i> Carrossel para Instagram (9 Cards)
+            </h2>
+            <p style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">
+                Formato: 1080x1080px (1:1) | Para Instagram, Facebook, LinkedIn
+            </p>
+
+            <div class="carousel-grid">
+                <!-- Card 1 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/kYQhp3RJ?cache_control=3600" alt="Card 1">
+                    <div class="card-label">CARD 1: CAPA - FIGA</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/68O1nKeW?cache_control=3600" alt="Card 2">
+                    <div class="card-label">CARD 2: O QUE É A FIGA?</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/iiEiqopK?cache_control=3600" alt="Card 3">
+                    <div class="card-label">CARD 3: SISTEMAS AVANÇADOS</div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/zMp9A28r?cache_control=3600" alt="Card 4">
+                    <div class="card-label">CARD 4: TECNOLOGIAS DE PONTA</div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/SRwJpOIf?cache_control=3600" alt="Card 5">
+                    <div class="card-label">CARD 5: CONSULTORIA & ROI</div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/uAtQLHZO?cache_control=3600" alt="Card 6">
+                    <div class="card-label">CARD 6: SIMULADORES INTELIGENTES</div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/3HmEg94R?cache_control=3600" alt="Card 7">
+                    <div class="card-label">CARD 7: PARA QUEM?</div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/oZcl6LRN?cache_control=3600" alt="Card 8">
+                    <div class="card-label">CARD 8: POR QUE FIGA?</div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="carousel-card">
+                    <img src="https://www.genspark.ai/api/files/s/ophvMKj3?cache_control=3600" alt="Card 9">
+                    <div class="card-label">CARD 9: COMECE AGORA (CTA)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DE DOWNLOAD -->
+        <div class="download-section">
+            <h2><i class="fas fa-download"></i> Download das Artes</h2>
+            <p style="opacity: 0.9; margin-bottom: 1.5rem;">
+                Clique nos links abaixo para baixar as imagens em alta resolução (sem marca d'água)
+            </p>
+            
+            <div class="download-links">
+                <a href="https://www.genspark.ai/api/files/s/kYQhp3RJ?cache_control=3600" class="download-btn" download target="_blank">
+                    <i class="fas fa-image"></i> Carrossel Completo
+                </a>
+                <a href="https://www.genspark.ai/api/files/s/ONRgGFaO?cache_control=3600" class="download-btn" download target="_blank">
+                    <i class="fas fa-video"></i> Slides do Vídeo
+                </a>
+            </div>
+
+            <div class="specs" style="margin-top: 2rem;">
+                <h3><i class="fas fa-palette"></i> Identidade Visual</h3>
+                <ul>
+                    <li><strong>Navy Blue:</strong> #0A1E35 (Cor principal, fundos escuros)</li>
+                    <li><strong>Teal:</strong> #14B8A6 (Gradientes, destaques)</li>
+                    <li><strong>Lima Neon:</strong> #A3E635 (Cor de destaque, CTAs, ícones)</li>
+                    <li><strong>Branco:</strong> #FFFFFF (Textos principais)</li>
+                    <li><strong>Fonte:</strong> Sans-serif moderna, alta legibilidade</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- INSTRUÇÕES DE USO -->
+        <div class="download-section">
+            <h2><i class="fas fa-lightbulb"></i> Como Usar Este Material</h2>
+            
+            <div style="text-align: left; max-width: 800px; margin: 2rem auto;">
+                <h3 style="color: #A3E635; margin-bottom: 1rem;"><i class="fab fa-instagram"></i> Instagram:</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 0.5rem;">✓ Poste o carrossel de 9 cards na ordem apresentada</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Legenda sugerida: "🎵 Conheça a FIGA: Proteção Inteligente de Direitos Musicais! 💡 Sistemas avançados, tecnologias de ponta e consultoria focada em ROI. 📊 Acesse nossos simuladores e descubra quanto você pode receber! 👉 figa.app.br #DireitosAutorais #MusicaBrasileira #Royalties #Figa"</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Use hashtags: #DireitosAutorais #MusicaBrasileira #Royalties #Streaming #Compositores</li>
+                </ul>
+
+                <h3 style="color: #A3E635; margin: 2rem 0 1rem;"><i class="fab fa-youtube"></i> YouTube / LinkedIn:</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 0.5rem;">✓ Use os 5 slides para criar um vídeo de 15 segundos</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Adicione música de fundo instrumental (corporativo/tech)</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Transições suaves entre slides (fade ou slide)</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Título: "FIGA - Proteção Inteligente de Direitos Musicais"</li>
+                </ul>
+
+                <h3 style="color: #A3E635; margin: 2rem 0 1rem;"><i class="fas fa-globe"></i> Site / WhatsApp:</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="margin-bottom: 0.5rem;">✓ Use os cards individuais em posts de blog</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Compartilhe o vídeo no WhatsApp Status</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Adicione os cards na seção "Sobre" do site</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; margin-top: 4rem; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+            <p style="opacity: 0.7; margin-bottom: 1rem;">
+                Material de divulgação criado para o Portal Figa
+            </p>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <a href="https://figa.app.br" style="color: #A3E635; text-decoration: none;">
+                    <i class="fas fa-globe"></i> figa.app.br
+                </a>
+                <a href="https://wa.me/5521991966325" style="color: #A3E635; text-decoration: none;">
+                    <i class="fab fa-whatsapp"></i> (21) 99196-6325
+                </a>
+                <a href="https://instagram.com/figa.app.br" style="color: #A3E635; text-decoration: none;">
+                    <i class="fab fa-instagram"></i> @figa.app.br
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

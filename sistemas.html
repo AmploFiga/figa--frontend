@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        :root {
+        :root, [data-theme="figa"] {
             --primary: #0A1E35;
             --secondary: #14B8A6;
             --accent: #A3E635;
@@ -20,6 +20,39 @@
             --text-primary: #F8FAFC;
             --text-secondary: #94A3B8;
             --border: #334155;
+        }
+        
+        [data-theme="light"] {
+            --primary: #1E293B;
+            --secondary: #0EA5E9;
+            --accent: #10B981;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #CBD5E1;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #F8FAFC;
+            --secondary: #22D3EE;
+            --accent: #A3E635;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+        }
+        
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
         }
         
         * {
@@ -140,6 +173,11 @@
         
         [data-theme="dark"] .theme-switcher {
             background: rgba(10, 10, 10, 0.8);
+        }
+        
+        [data-theme="jornal"] .theme-switcher {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5E5;
         }
         
         .theme-btn {
@@ -365,9 +403,14 @@
                         <button class="theme-btn" data-theme="dark" title="Tema Escuro">
                             <i class="fas fa-moon"></i>
                         </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
             </ul>
         </div>
     </nav>

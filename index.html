@@ -42,40 +42,59 @@
         
         /* Light Theme */
         [data-theme="light"] {
-            --primary: #0F172A;
-            --secondary: #0891B2;
-            --accent: #84CC16;
-            --background: #FFFFFF;
-            --surface: #F8FAFC;
+            --primary: #1E293B;
+            --secondary: #0EA5E9;
+            --accent: #10B981;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
             --text-primary: #0F172A;
             --text-secondary: #475569;
-            --border: #E2E8F0;
+            --border: #CBD5E1;
             
             --azul-petroleo: #F8FAFC;
-            --verde-esmeralda: #0891B2;
-            --lima-neon: #84CC16;
+            --verde-esmeralda: #0EA5E9;
+            --lima-neon: #10B981;
             --off-white: #0F172A;
-            --cinza: #475569;
-            --preto: #0F172A;
+            --cinza: #64748B;
+            --preto: #1E293B;
         }
         
         /* Dark Theme */
         [data-theme="dark"] {
-            --primary: #000000;
-            --secondary: #06B6D4;
+            --primary: #F8FAFC;
+            --secondary: #22D3EE;
             --accent: #A3E635;
-            --background: #000000;
-            --surface: #0A0A0A;
-            --text-primary: #FAFAFA;
-            --text-secondary: #A1A1AA;
-            --border: #27272A;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border: #334155;
             
-            --azul-petroleo: #000000;
-            --verde-esmeralda: #06B6D4;
+            --azul-petroleo: #0F172A;
+            --verde-esmeralda: #22D3EE;
             --lima-neon: #A3E635;
-            --off-white: #FAFAFA;
-            --cinza: #A1A1AA;
-            --preto: #000000;
+            --off-white: #F1F5F9;
+            --cinza: #94A3B8;
+            --preto: #1E293B;
+        }
+        
+        /* Jornal Theme - Otimizado para leitura */
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+            
+            --azul-petroleo: #FFFBF5;
+            --verde-esmeralda: #2563EB;
+            --lima-neon: #059669;
+            --off-white: #111827;
+            --cinza: #6B7280;
+            --preto: #111827;
         }
         
         html {
@@ -89,12 +108,19 @@
             line-height: 1.6;
             padding-top: 80px;
             transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        * {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         
         h1, h2, h3 {
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 600;
             line-height: 1.2;
+            hyphens: auto;
         }
         
         .container {
@@ -224,6 +250,11 @@
         
         [data-theme="dark"] .theme-switcher {
             background: rgba(10, 10, 10, 0.8);
+        }
+        
+        [data-theme="jornal"] .theme-switcher {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5E5;
         }
         
         .theme-btn {
@@ -508,6 +539,10 @@
         }
         
         @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem;
+            }
+            
             .hero h1 {
                 font-size: 2.5rem;
             }
@@ -518,6 +553,68 @@
             
             .section-title {
                 font-size: 2rem;
+            }
+            
+            .portal-card {
+                padding: 1.5rem;
+            }
+            
+            .portal-icon {
+                font-size: 2rem;
+            }
+            
+            .theme-switcher {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .hero .description {
+                font-size: 0.95rem;
+            }
+            
+            .portal-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .portal-card p {
+                font-size: 0.9rem;
+            }
+            
+            .nav-logo span {
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+            
+            .portal-card {
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .portal-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 0 15px;
             }
         }
     </style>
@@ -552,10 +649,13 @@
                         <button class="theme-btn" data-theme="dark" title="Tema Escuro">
                             <i class="fas fa-moon"></i>
                         </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="nav-cta" target="_blank">
-                    <i class="fab fa-whatsapp"></i> Contato
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
                 </a></li>
             </ul>
             
@@ -611,18 +711,25 @@
                     <span class="card-tag">Educacional</span>
                 </a>
                 
-                <a href="arrecadacao.html" class="portal-card">
+                <a href="como-pagar.html" class="portal-card">
                     <i class="fas fa-money-check-alt portal-icon"></i>
-                    <h3>Arrecadação & Pagamento</h3>
-                    <p>Entenda o processo de arrecadação, processamento e pagamento de royalties no Brasil e prazos de distribuição.</p>
+                    <h3>Como Pagar Direitos Autorais</h3>
+                    <p>Entenda o processo de pagamento, regras de cobrança e valores de direitos autorais no Brasil por segmento.</p>
                     <span class="card-tag">Processos</span>
                 </a>
                 
-                <a href="simulador.html" class="portal-card">
-                    <i class="fas fa-calculator portal-icon"></i>
-                    <h3>Simulador de Royalties</h3>
-                    <p>Calcule estimativas de ganhos com streaming, shows, rádio e outros usos. Veja quanto sua música pode render.</p>
-                    <span class="card-tag">Ferramentas</span>
+                <a href="simulador.html#receber" class="portal-card">
+                    <i class="fas fa-hand-holding-usd portal-icon"></i>
+                    <h3>Quanto Vou Receber</h3>
+                    <p>Simule seus ganhos com streaming, shows, rádio/TV e sincronização. Para artistas e compositores.</p>
+                    <span class="card-tag">Simulador</span>
+                </a>
+                
+                <a href="simulador.html#pagar" class="portal-card">
+                    <i class="fas fa-file-invoice-dollar portal-icon"></i>
+                    <h3>Quanto Vou Pagar</h3>
+                    <p>Calcule valores de direitos autorais por segmento. Para estabelecimentos e eventos.</p>
+                    <span class="card-tag">Simulador</span>
                 </a>
                 
                 <a href="clientes.html" class="portal-card">
@@ -704,16 +811,17 @@
                     <h4>Educação</h4>
                     <a href="como-receber.html">Como Receber</a>
                     <a href="distribuicao.html">Distribuição</a>
-                    <a href="arrecadacao.html">Arrecadação</a>
+                    <a href="como-pagar.html">Como Pagar</a>
                     <a href="simulador.html">Simulador</a>
                     <a href="blog.html">Blog</a>
                 </div>
                 
                 <div class="footer-section">
                     <h4>Contato</h4>
-                    <a href="https://wa.me/5521991966325" target="_blank">WhatsApp: (21) 99196-6325</a>
-                    <a href="mailto:pedro@amplo.app.br">pedro@amplo.app.br</a>
-                    <a href="https://figa.app.br">figa.app.br</a>
+                    <a href="https://wa.me/5521991966325" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: (21) 99196-6325</a>
+                    <a href="mailto:pedro@amplo.app.br"><i class="fas fa-envelope"></i> pedro@amplo.app.br</a>
+                    <a href="https://instagram.com/figa.app.br" target="_blank"><i class="fab fa-instagram"></i> @figa.app.br</a>
+                    <a href="https://figa.app.br"><i class="fas fa-globe"></i> figa.app.br</a>
                 </div>
             </div>
             

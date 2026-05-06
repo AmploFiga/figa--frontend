@@ -87,11 +87,18 @@
             line-height: 1.6;
             padding-top: 80px;
             transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        * {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         
         h1, h2, h3, h4 {
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
+            hyphens: auto;
         }
         
         /* Navigation */
@@ -256,6 +263,9 @@
             color: var(--lima-neon);
             margin-bottom: 1rem;
             line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
         
         .hero-section .subtitle {
@@ -270,6 +280,68 @@
             margin: 0 auto;
             color: var(--cinza);
             line-height: 1.8;
+        }
+        
+        /* Category Selector */
+        .category-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+        
+        .category-btn {
+            background: rgba(14, 42, 71, 0.8);
+            border: 3px solid var(--verde-esmeralda);
+            color: var(--off-white);
+            padding: 2rem;
+            border-radius: 20px;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .category-btn i {
+            font-size: 3rem;
+            color: var(--verde-esmeralda);
+        }
+        
+        .category-btn span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .category-btn small {
+            font-size: 0.95rem;
+            color: var(--cinza);
+            font-weight: 400;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(28, 181, 163, 0.4);
+            border-color: var(--lima-neon);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--verde-esmeralda), rgba(183, 240, 0, 0.3));
+            border-color: var(--lima-neon);
+            box-shadow: 0 20px 60px rgba(183, 240, 0, 0.4);
+        }
+        
+        .category-btn.active i {
+            color: var(--lima-neon);
+        }
+        
+        .category-btn.active span {
+            color: var(--lima-neon);
         }
         
         /* Tabs */
@@ -295,6 +367,13 @@
             align-items: center;
             gap: 0.75rem;
             font-family: 'Space Grotesk', sans-serif;
+            min-width: 0;
+        }
+        
+        .tab-button span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         
         .tab-button:hover {
@@ -343,16 +422,21 @@
             font-size: 2.5rem;
             color: var(--lima-neon);
             margin-bottom: 0.75rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
         
         .simulator-header p {
             color: var(--cinza);
             font-size: 1.1rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
         
         .simulator-form {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
             margin-bottom: 2.5rem;
         }
@@ -529,6 +613,10 @@
         
         /* Responsive */
         @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            
             .nav-menu {
                 position: fixed;
                 top: 70px;
@@ -540,6 +628,8 @@
                 gap: 1rem;
                 transition: left 0.3s ease;
                 border-bottom: 2px solid var(--verde-esmeralda);
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
             }
             
             .nav-menu.active {
@@ -551,19 +641,246 @@
             }
             
             .hero-section h1 {
-                font-size: 2.5rem;
+                font-size: 2rem;
+                line-height: 1.2;
+                word-wrap: break-word;
+            }
+            
+            .hero-section .subtitle {
+                font-size: 1.1rem;
             }
             
             .tabs-container {
                 flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .category-selector {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin: 2rem auto;
+            }
+            
+            .category-btn {
+                padding: 1.5rem;
+            }
+            
+            .category-btn i {
+                font-size: 2.5rem;
+            }
+            
+            .category-btn span {
+                font-size: 1.3rem;
+            }
+            
+            .category-btn small {
+                font-size: 0.9rem;
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .tab-button {
+                width: 100%;
+                font-size: 1rem;
+                padding: 0.875rem 1.25rem;
+                justify-content: center;
+            }
+            
+            .tab-button i {
+                font-size: 1.2rem;
+            }
+            
+            .tab-button span {
+                flex: 0 1 auto;
+            }
+            
+            .simulator-header h2 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+                word-wrap: break-word;
+            }
+            
+            .simulator-header p {
+                font-size: 0.95rem;
             }
             
             .simulator-form {
                 grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .form-group label {
+                font-size: 0.9rem;
+            }
+            
+            .form-group select,
+            .form-group input {
+                font-size: 1rem;
+                padding: 0.75rem;
+            }
+            
+            .calculate-button {
+                font-size: 1rem;
+                padding: 1rem;
             }
             
             .results-grid {
                 grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .result-item {
+                padding: 1rem;
+            }
+            
+            .result-item .label {
+                font-size: 0.85rem;
+            }
+            
+            .result-item .value {
+                font-size: 1.5rem;
+                word-wrap: break-word;
+            }
+            
+            .result-item .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .alert-box {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .info-box {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 1.75rem;
+                padding: 0 0.5rem;
+            }
+            
+            .hero-section .subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero-section p {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+            }
+            
+            .category-selector {
+                padding: 0 0.5rem;
+            }
+            
+            .category-btn {
+                padding: 1.25rem;
+            }
+            
+            .category-btn i {
+                font-size: 2rem;
+            }
+            
+            .category-btn span {
+                font-size: 1.1rem;
+            }
+            
+            .tabs-container {
+                padding: 0 0.5rem;
+            }
+            
+            .tab-button {
+                font-size: 0.9rem;
+                padding: 0.75rem 1rem;
+            }
+            
+            .tab-button i {
+                font-size: 1.1rem;
+            }
+            
+            .simulator-card {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+            
+            .simulator-header h2 {
+                font-size: 1.4rem;
+                padding: 0 0.5rem;
+            }
+            
+            .simulator-header p {
+                font-size: 0.95rem;
+                padding: 0 0.5rem;
+            }
+            
+            .simulator-form {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .form-group label {
+                font-size: 0.9rem;
+            }
+            
+            .form-group select,
+            .form-group input {
+                font-size: 1rem;
+                padding: 0.875rem;
+                width: 100%;
+            }
+            
+            .result-item .value {
+                font-size: 1.4rem;
+            }
+            
+            .calculate-button {
+                font-size: 1rem;
+                padding: 0.875rem;
+            }
+            
+            .alert-box {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .container {
+                padding: 1rem 0.75rem;
+            }
+            
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+            
+            .category-btn span {
+                font-size: 1rem;
+            }
+            
+            .tab-button {
+                font-size: 0.85rem;
+                padding: 0.65rem 0.875rem;
+            }
+            
+            .simulator-card {
+                padding: 1.25rem;
+            }
+            
+            .simulator-header h2 {
+                font-size: 1.25rem;
             }
         }
     </style>
@@ -601,7 +918,9 @@
                         </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
             </ul>
         </div>
     </nav>
@@ -609,24 +928,45 @@
     <div class="container">
         <!-- Hero -->
         <section class="hero-section">
-            <h1><i class="fas fa-calculator"></i> Simulador de Royalties</h1>
-            <p class="subtitle">Calcule quanto sua música pode render</p>
-            <p>Utilize nossos simuladores interativos para estimar ganhos em diferentes segmentos: streaming, shows, rádio, TV e sincronização. Valores baseados em médias de mercado de 2026.</p>
+            <h1><i class="fas fa-calculator"></i> Simuladores Figa</h1>
+            <p class="subtitle">Calcule quanto você pode receber ou quanto deve pagar</p>
+            <p>Escolha entre simuladores de recebimento (artistas/compositores) ou pagamento (estabelecimentos). Valores baseados em médias de mercado de 2026.</p>
         </section>
 
-        <!-- Tabs -->
-        <div class="tabs-container">
+        <!-- Category Selector -->
+        <div class="category-selector">
+            <button class="category-btn active" data-category="receber">
+                <i class="fas fa-coins"></i>
+                <span>Quanto Vou Receber</span>
+                <small>Para artistas e compositores</small>
+            </button>
+            <button class="category-btn" data-category="pagar">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Quanto Vou Pagar</span>
+                <small>Para estabelecimentos e usuários</small>
+            </button>
+        </div>
+
+        <!-- Tabs Receber -->
+        <div class="tabs-container" id="tabs-receber">
             <button class="tab-button active" data-tab="streaming">
-                <i class="fas fa-headphones"></i>Streaming
+                <i class="fas fa-headphones"></i><span>Streaming</span>
             </button>
             <button class="tab-button" data-tab="shows">
-                <i class="fas fa-music"></i>Shows & Eventos
+                <i class="fas fa-music"></i><span>Shows</span>
             </button>
             <button class="tab-button" data-tab="radio-tv">
-                <i class="fas fa-broadcast-tower"></i>Rádio & TV
+                <i class="fas fa-broadcast-tower"></i><span>Rádio & TV</span>
             </button>
             <button class="tab-button" data-tab="sinc">
-                <i class="fas fa-film"></i>Sincronização
+                <i class="fas fa-film"></i><span>Sincronização</span>
+            </button>
+        </div>
+
+        <!-- Tabs Pagar -->
+        <div class="tabs-container" id="tabs-pagar" style="display: none;">
+            <button class="tab-button active" data-tab="quanto-pagar">
+                <i class="fas fa-calculator"></i><span>Calcular Pagamento</span>
             </button>
         </div>
 
@@ -903,6 +1243,155 @@
             </div>
         </div>
 
+        <!-- Quanto Pagar Simulator -->
+        <div class="simulator-card" id="quanto-pagar">
+            <div class="simulator-header">
+                <h2><i class="fas fa-calculator"></i> Simulador de Cobrança de Direitos Autorais</h2>
+                <p>Calcule valores estimados de direitos autorais por segmento</p>
+                
+                <!-- Disclaimer Principal -->
+                <div class="alert-box" style="margin-top: 1.5rem; background: rgba(255, 193, 7, 0.15); border: 2px solid #FFC107; border-radius: 12px; padding: 1.5rem;">
+                    <p style="margin: 0; font-size: 1.05rem; line-height: 1.7;">
+                        <strong><i class="fas fa-exclamation-triangle" style="color: #FFC107;"></i> IMPORTANTE - SIMULADOR EDUCACIONAL</strong><br><br>
+                        ⚠️ A Figa <strong>NÃO COBRA</strong> nem participa do processo de arrecadação de direitos autorais.<br>
+                        ⚠️ Este simulador é <strong>APENAS EDUCACIONAL</strong> e tem fins informativos.<br>
+                        ⚠️ Os valores são <strong>ESTIMATIVAS</strong> baseadas em regulamentos públicos de 2026.<br>
+                        ⚠️ Valores reais devem ser consultados nos regulamentos oficiais de arrecadação.
+                    </p>
+                </div>
+            </div>
+            
+            <form class="simulator-form" id="pagarForm">
+                <!-- Seletor de Segmento -->
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label style="font-size: 1.2rem; color: var(--lima-neon);"><i class="fas fa-layer-group"></i> Selecione o Segmento</label>
+                    <select id="segmentoCobranca" required onchange="updateSegmentFields()" style="font-size: 1.1rem; padding: 1rem;">
+                        <option value="">-- Escolha um segmento --</option>
+                        <option value="comercio">🏪 Comércio & Lojas</option>
+                        <option value="alimentacao">🍽️ Alimentação (Restaurante, Bar, Lanchonete)</option>
+                        <option value="hospedagem">🏨 Hospedagem (Hotel, Pousada)</option>
+                        <option value="fitness">💪 Fitness & Bem-estar (Academia, Spa)</option>
+                        <option value="eventos">🎤 Eventos & Shows</option>
+                        <option value="festas">🎉 Festas Privadas (Casamento, Formatura)</option>
+                        <option value="radio">📻 Rádio</option>
+                        <option value="tv">📺 Televisão</option>
+                        <option value="streaming">🎵 Streaming/Sonorização Ambiental</option>
+                    </select>
+                    <small style="color: var(--cinza); display: block; margin-top: 0.75rem; font-size: 0.95rem;">
+                        <i class="fas fa-info-circle"></i> Cada segmento possui regras específicas de cálculo
+                    </small>
+                </div>
+                
+                <!-- Campo: Área (para Comércio, Alimentação, Hospedagem, Fitness) -->
+                <div class="form-group" id="areaGroup" style="display: none;">
+                    <label><i class="fas fa-ruler-combined"></i> Área do Estabelecimento (m²)</label>
+                    <input type="number" id="areaM2" placeholder="Ex: 300" min="1">
+                    <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Informe a área total de atendimento ao público
+                    </small>
+                </div>
+                
+                <!-- Campo: Receita (para Alimentação, Hospedagem, Rádio, TV) -->
+                <div class="form-group" id="receitaGroup" style="display: none;">
+                    <label><i class="fas fa-dollar-sign"></i> Receita Bruta Mensal (R$)</label>
+                    <input type="number" id="receitaBruta" placeholder="Ex: 50.000" min="0" step="100">
+                    <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Receita média mensal do estabelecimento
+                    </small>
+                </div>
+                
+                <!-- Campo: Renda do Evento (para Eventos) -->
+                <div class="form-group" id="rendaEventoGroup" style="display: none;">
+                    <label><i class="fas fa-dollar-sign"></i> Renda Bruta do Evento (R$)</label>
+                    <input type="number" id="rendaEvento" placeholder="Ex: 100.000" min="0" step="500">
+                    <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Receita total do evento (bilheteria + patrocínio)
+                    </small>
+                </div>
+                
+                <!-- Campo: Público (para Eventos e Festas) -->
+                <div class="form-group" id="publicoGroup" style="display: none;">
+                    <label><i class="fas fa-users"></i> Público Estimado</label>
+                    <input type="number" id="publicoEvento" placeholder="Ex: 1.000" min="1">
+                    <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                        <i class="fas fa-info-circle"></i> Número estimado de participantes
+                    </small>
+                </div>
+                
+                <!-- Campo: Porte (para Comércio) -->
+                <div class="form-group" id="porteGroup" style="display: none;">
+                    <label><i class="fas fa-building"></i> Porte do Estabelecimento</label>
+                    <select id="porteComercio">
+                        <option value="">Selecione...</option>
+                        <option value="pequeno">Pequeno (até 200m²)</option>
+                        <option value="medio">Médio (200-500m²)</option>
+                        <option value="grande">Grande (acima de 500m²)</option>
+                    </select>
+                </div>
+                
+                <!-- Campo: Alcance (para Rádio/TV) -->
+                <div class="form-group" id="alcanceGroup" style="display: none;">
+                    <label><i class="fas fa-signal"></i> Alcance da Emissora</label>
+                    <select id="alcanceEmissora">
+                        <option value="">Selecione...</option>
+                        <option value="local">Local/Comunitária</option>
+                        <option value="regional">Regional</option>
+                        <option value="nacional">Nacional</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="calculate-button">
+                    <i class="fas fa-calculator"></i> Calcular Valor Estimado
+                </button>
+            </form>
+            
+            <div class="results" id="pagarResults">
+                <h3><i class="fas fa-chart-bar"></i> Resultado da Simulação</h3>
+                
+                <!-- Disclaimer Resultado -->
+                <div style="background: rgba(255, 193, 7, 0.1); border: 2px dashed #FFC107; border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; text-align: center;">
+                    <p style="margin: 0; color: var(--off-white); font-size: 0.95rem;">
+                        <i class="fas fa-info-circle" style="color: #FFC107;"></i> <strong>Estes valores são apenas estimativas educacionais</strong>
+                    </p>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="label">Valor Estimado (Período)</div>
+                        <div class="value" id="pagarValor">R$ 0,00</div>
+                        <div class="subtitle" id="pagarPeriodo">Por mês/evento</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="label">Base de Cálculo</div>
+                        <div class="value" id="pagarTipo" style="font-size: 1.3rem; color: var(--verde-esmeralda);">-</div>
+                        <div class="subtitle">Método utilizado</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="label">Segmento</div>
+                        <div class="value" id="pagarSegmento" style="font-size: 1.3rem; color: var(--lima-neon);">-</div>
+                        <div class="subtitle">Categoria selecionada</div>
+                    </div>
+                </div>
+                
+                <!-- Informações Contextuais -->
+                <div id="pagarContext" style="margin-top: 2rem; padding: 1.5rem; background: rgba(20, 184, 166, 0.1); border-radius: 12px; border-left: 4px solid var(--verde-esmeralda);">
+                    <h4 style="color: var(--lima-neon); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> Sobre este Cálculo</h4>
+                    <div id="pagarContextContent">
+                        <p style="color: var(--cinza);">Selecione um segmento e preencha os campos para ver informações detalhadas.</p>
+                    </div>
+                </div>
+                
+                <!-- Disclaimer Final -->
+                <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(37, 99, 235, 0.1); border: 2px solid #2563EB; border-radius: 12px;">
+                    <p style="margin: 0; text-align: center; color: var(--off-white); font-size: 1rem; line-height: 1.7;">
+                        <i class="fas fa-exclamation-triangle" style="color: #FFC107;"></i> <strong>ATENÇÃO:</strong><br>
+                        Este é um <strong>simulador educacional</strong>. Valores reais devem ser consultados nos regulamentos oficiais.<br>
+                        A Figa <strong>NÃO participa</strong> do processo de arrecadação e <strong>NÃO cobra</strong> esses valores.
+                    </p>
+                </div>
+            </div>
+        </div>
+
         <!-- Info Section -->
         <div class="info-box">
             <h4><i class="fas fa-lightbulb"></i>Sobre os Simuladores</h4>
@@ -932,6 +1421,32 @@
             navMenu.classList.toggle('active');
         });
 
+        // Category Switching
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const tabsReceber = document.getElementById('tabs-receber');
+        const tabsPagar = document.getElementById('tabs-pagar');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                if (category === 'receber') {
+                    tabsReceber.style.display = 'flex';
+                    tabsPagar.style.display = 'none';
+                    // Ativar primeiro tab de receber
+                    document.querySelector('[data-tab="streaming"]').click();
+                } else {
+                    tabsReceber.style.display = 'none';
+                    tabsPagar.style.display = 'flex';
+                    // Ativar tab de pagar
+                    document.querySelector('[data-tab="quanto-pagar"]').click();
+                }
+            });
+        });
+        
         // Tabs
         const tabButtons = document.querySelectorAll('.tab-button');
         const simulatorCards = document.querySelectorAll('.simulator-card');
@@ -940,7 +1455,11 @@
             button.addEventListener('click', () => {
                 const tabId = button.getAttribute('data-tab');
                 
-                tabButtons.forEach(btn => btn.classList.remove('active'));
+                // Remove active de todos os tabs dentro do container pai
+                const parentContainer = button.closest('.tabs-container');
+                const siblingButtons = parentContainer.querySelectorAll('.tab-button');
+                siblingButtons.forEach(btn => btn.classList.remove('active'));
+                
                 simulatorCards.forEach(card => card.classList.remove('active'));
                 
                 button.classList.add('active');
@@ -1168,6 +1687,328 @@
                 } else {
                     btn.classList.remove('active');
                 }
+            });
+        }
+        
+        // ========================================
+        // SIMULADOR DE COBRANÇA POR SEGMENTO
+        // ========================================
+        
+        function updateSegmentFields() {
+            const segmento = document.getElementById('segmentoCobranca').value;
+            
+            // Grupos de campos
+            const areaGroup = document.getElementById('areaGroup');
+            const receitaGroup = document.getElementById('receitaGroup');
+            const rendaEventoGroup = document.getElementById('rendaEventoGroup');
+            const publicoGroup = document.getElementById('publicoGroup');
+            const porteGroup = document.getElementById('porteGroup');
+            const alcanceGroup = document.getElementById('alcanceGroup');
+            
+            // Esconder todos os campos
+            areaGroup.style.display = 'none';
+            receitaGroup.style.display = 'none';
+            rendaEventoGroup.style.display = 'none';
+            publicoGroup.style.display = 'none';
+            porteGroup.style.display = 'none';
+            alcanceGroup.style.display = 'none';
+            
+            // Mostrar campos conforme o segmento selecionado
+            switch(segmento) {
+                case 'comercio':
+                    areaGroup.style.display = 'block';
+                    porteGroup.style.display = 'block';
+                    break;
+                    
+                case 'alimentacao':
+                    areaGroup.style.display = 'block';
+                    receitaGroup.style.display = 'block';
+                    break;
+                    
+                case 'hospedagem':
+                    areaGroup.style.display = 'block';
+                    receitaGroup.style.display = 'block';
+                    break;
+                    
+                case 'fitness':
+                    areaGroup.style.display = 'block';
+                    break;
+                    
+                case 'eventos':
+                    rendaEventoGroup.style.display = 'block';
+                    publicoGroup.style.display = 'block';
+                    break;
+                    
+                case 'festas':
+                    publicoGroup.style.display = 'block';
+                    break;
+                    
+                case 'radio':
+                    receitaGroup.style.display = 'block';
+                    alcanceGroup.style.display = 'block';
+                    break;
+                    
+                case 'tv':
+                    receitaGroup.style.display = 'block';
+                    alcanceGroup.style.display = 'block';
+                    break;
+                    
+                case 'streaming':
+                    areaGroup.style.display = 'block';
+                    break;
+            }
+        }
+        
+        // Cálculo do Simulador de Cobrança
+        const pagarForm = document.getElementById('pagarForm');
+        if (pagarForm) {
+            pagarForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const segmento = document.getElementById('segmentoCobranca').value;
+                const area = parseFloat(document.getElementById('areaM2').value) || 0;
+                const receita = parseFloat(document.getElementById('receitaBruta').value) || 0;
+                const rendaEvento = parseFloat(document.getElementById('rendaEvento').value) || 0;
+                const publico = parseFloat(document.getElementById('publicoEvento').value) || 0;
+                const porte = document.getElementById('porteComercio').value;
+                const alcance = document.getElementById('alcanceEmissora').value;
+                
+                // Validação
+                if (!segmento) {
+                    alert('⚠️ Por favor, selecione um segmento');
+                    return;
+                }
+                
+                let valorEstimado = 0;
+                let periodo = 'Mensal';
+                let baseCalculo = '';
+                let contexto = '';
+                let nomeSegmento = '';
+                
+                // ====== CÁLCULOS POR SEGMENTO ======
+                // Baseados em regulamentos públicos de arrecadação 2026
+                
+                switch(segmento) {
+                    case 'comercio':
+                        nomeSegmento = '🏪 Comércio & Lojas';
+                        if (!area || !porte) {
+                            alert('⚠️ Preencha a área e o porte do estabelecimento');
+                            return;
+                        }
+                        
+                        if (porte === 'pequeno') {
+                            valorEstimado = area * 0.45;
+                            baseCalculo = 'Área (R$ 0,45/m²)';
+                            contexto = '<strong>Comércio Pequeno (até 200m²):</strong> Valor calculado por metragem de área de atendimento ao público. Faixa estimada: R$ 0,40 a R$ 0,60/m².';
+                        } else if (porte === 'medio') {
+                            valorEstimado = area * 0.70;
+                            baseCalculo = 'Área (R$ 0,70/m²)';
+                            contexto = '<strong>Comércio Médio (200-500m²):</strong> Estabelecimentos médios têm valor por m² proporcionalmente maior. Faixa estimada: R$ 0,60 a R$ 0,90/m².';
+                        } else if (porte === 'grande') {
+                            valorEstimado = area * 1.00;
+                            baseCalculo = 'Área (R$ 1,00/m²)';
+                            contexto = '<strong>Comércio Grande (>500m²):</strong> Grandes estabelecimentos podem ter tabelas fixas ou valores por m² maiores. Faixa estimada: R$ 0,90 a R$ 1,20/m².';
+                        }
+                        break;
+                        
+                    case 'alimentacao':
+                        nomeSegmento = '🍽️ Alimentação';
+                        if (!area && !receita) {
+                            alert('⚠️ Preencha pelo menos a área ou a receita mensal');
+                            return;
+                        }
+                        
+                        // Prioriza cálculo por receita se disponível
+                        if (receita > 0) {
+                            valorEstimado = receita * 0.0035; // 0,35% da receita
+                            baseCalculo = 'Receita (0,35%)';
+                            contexto = '<strong>Restaurante, Bar, Lanchonete:</strong> Calculado sobre a receita bruta mensal. Percentual estimado entre 0,3% e 0,5% conforme o tipo e porte.';
+                        } else {
+                            valorEstimado = area * 0.55;
+                            baseCalculo = 'Área (R$ 0,55/m²)';
+                            contexto = '<strong>Estabelecimento de Alimentação:</strong> Quando não há dados de receita, calcula-se por área. Valor médio R$ 0,50 a R$ 0,70/m².';
+                        }
+                        break;
+                        
+                    case 'hospedagem':
+                        nomeSegmento = '🏨 Hospedagem';
+                        if (!receita && !area) {
+                            alert('⚠️ Preencha a receita mensal ou a área do estabelecimento');
+                            return;
+                        }
+                        
+                        if (receita > 0) {
+                            valorEstimado = receita * 0.0025; // 0,25% da receita
+                            baseCalculo = 'Receita (0,25%)';
+                            contexto = '<strong>Hotel, Pousada, Hostel:</strong> Cálculo baseado na receita de hospedagem. Percentual médio entre 0,2% e 0,3% conforme porte e categoria.';
+                        } else {
+                            valorEstimado = area * 0.40;
+                            baseCalculo = 'Área (R$ 0,40/m²)';
+                            contexto = '<strong>Estabelecimento de Hospedagem:</strong> Quando não há dados de receita, usa-se a área das áreas comuns e de convivência.';
+                        }
+                        break;
+                        
+                    case 'fitness':
+                        nomeSegmento = '💪 Fitness & Bem-estar';
+                        if (!area) {
+                            alert('⚠️ Preencha a área do estabelecimento');
+                            return;
+                        }
+                        
+                        valorEstimado = area * 0.38;
+                        baseCalculo = 'Área (R$ 0,38/m²)';
+                        contexto = '<strong>Academia, Spa, Estúdio:</strong> Valor calculado pela área de atendimento. Academias geralmente pagam entre R$ 0,35 e R$ 0,50/m².';
+                        break;
+                        
+                    case 'eventos':
+                        nomeSegmento = '🎤 Eventos & Shows';
+                        periodo = 'Por Evento';
+                        
+                        if (!rendaEvento || !publico) {
+                            alert('⚠️ Preencha a renda do evento e o público estimado');
+                            return;
+                        }
+                        
+                        // Determina percentual conforme o porte
+                        let percentual = 0.05; // Padrão 5%
+                        let descricaoPorte = 'pequeno';
+                        
+                        if (publico > 5000) {
+                            percentual = 0.10; // 10% para grandes
+                            descricaoPorte = 'grande/festival';
+                        } else if (publico > 1000) {
+                            percentual = 0.07; // 7% para médios
+                            descricaoPorte = 'médio';
+                        }
+                        
+                        valorEstimado = rendaEvento * percentual;
+                        baseCalculo = `Renda Bruta (${percentual * 100}%)`;
+                        contexto = `<strong>Show/Evento ${descricaoPorte.charAt(0).toUpperCase() + descricaoPorte.slice(1)}:</strong> Percentual sobre a renda bruta do evento (bilheteria + patrocínio). Shows pequenos ~5%, médios ~7%, grandes/festivais ~10%.`;
+                        break;
+                        
+                    case 'festas':
+                        nomeSegmento = '🎉 Festas Privadas';
+                        periodo = 'Por Evento';
+                        
+                        if (!publico) {
+                            alert('⚠️ Preencha o número de convidados');
+                            return;
+                        }
+                        
+                        valorEstimado = Math.max(publico * 2.50, 450); // R$ 2,50 por pessoa, mínimo R$ 450
+                        baseCalculo = 'Por Convidado (R$ 2,50)';
+                        contexto = '<strong>Casamento, Formatura, Aniversário:</strong> Valor por convidado estimado entre R$ 2,00 e R$ 5,00, com valor mínimo de R$ 400-500 mesmo para festas pequenas.';
+                        break;
+                        
+                    case 'radio':
+                        nomeSegmento = '📻 Rádio';
+                        
+                        if (!alcance) {
+                            alert('⚠️ Selecione o alcance da emissora');
+                            return;
+                        }
+                        
+                        if (alcance === 'local') {
+                            valorEstimado = 1200;
+                            baseCalculo = 'Tabela Fixa';
+                            contexto = '<strong>Rádio Local/Comunitária:</strong> Valor fixo mensal para emissoras de pequeno alcance. Faixa: R$ 800 a R$ 1.800/mês.';
+                        } else if (alcance === 'regional') {
+                            valorEstimado = 4500;
+                            baseCalculo = 'Tabela Fixa';
+                            contexto = '<strong>Rádio Regional:</strong> Valor fixo mensal para emissoras de médio alcance. Faixa: R$ 3.000 a R$ 6.500/mês.';
+                        } else if (alcance === 'nacional') {
+                            if (receita > 0) {
+                                valorEstimado = receita * 0.018; // 1,8% da receita
+                                baseCalculo = 'Receita (1,8%)';
+                                contexto = '<strong>Rádio Nacional:</strong> Grandes emissoras pagam percentual sobre receita publicitária (geralmente 1,5% a 2,5%).';
+                            } else {
+                                valorEstimado = 15000;
+                                baseCalculo = 'Tabela Fixa (Estimada)';
+                                contexto = '<strong>Rádio Nacional:</strong> Sem dados de receita, usa-se valor médio estimado. O ideal é calcular sobre a receita publicitária.';
+                            }
+                        }
+                        break;
+                        
+                    case 'tv':
+                        nomeSegmento = '📺 Televisão';
+                        
+                        if (!alcance) {
+                            alert('⚠️ Selecione o alcance da emissora');
+                            return;
+                        }
+                        
+                        if (alcance === 'local') {
+                            valorEstimado = 2800;
+                            baseCalculo = 'Tabela Fixa';
+                            contexto = '<strong>TV Local/Comunitária:</strong> Valor fixo mensal para canais de pequeno alcance. Faixa: R$ 2.000 a R$ 4.000/mês.';
+                        } else if (alcance === 'regional') {
+                            if (receita > 0) {
+                                valorEstimado = receita * 0.014; // 1,4% da receita
+                                baseCalculo = 'Receita (1,4%)';
+                                contexto = '<strong>TV Regional:</strong> Calculado sobre receita publicitária. Percentual médio entre 1,2% e 1,8%.';
+                            } else {
+                                valorEstimado = 8500;
+                                baseCalculo = 'Tabela Fixa (Estimada)';
+                                contexto = '<strong>TV Regional:</strong> Valor médio estimado. O ideal é calcular sobre a receita publicitária mensal.';
+                            }
+                        } else if (alcance === 'nacional') {
+                            if (receita > 0) {
+                                valorEstimado = receita * 0.020; // 2% da receita
+                                baseCalculo = 'Receita (2,0%)';
+                                contexto = '<strong>TV Nacional:</strong> Grandes emissoras pagam percentual sobre receita publicitária (geralmente 1,8% a 2,5%).';
+                            } else {
+                                valorEstimado = 35000;
+                                baseCalculo = 'Tabela Fixa (Estimada)';
+                                contexto = '<strong>TV Nacional:</strong> Valor médio estimado para grandes emissoras. O cálculo correto é sobre a receita publicitária.';
+                            }
+                        }
+                        break;
+                        
+                    case 'streaming':
+                        nomeSegmento = '🎵 Streaming/Sonorização';
+                        
+                        if (!area) {
+                            alert('⚠️ Preencha a área do estabelecimento');
+                            return;
+                        }
+                        
+                        valorEstimado = area * 0.30;
+                        baseCalculo = 'Área (R$ 0,30/m²)';
+                        contexto = '<strong>Sonorização Ambiental/Streaming:</strong> Estabelecimentos que usam música de fundo via streaming. Valor por área, geralmente R$ 0,25 a R$ 0,40/m².';
+                        break;
+                        
+                    default:
+                        alert('⚠️ Segmento inválido');
+                        return;
+                }
+                
+                // Exibir resultados
+                document.getElementById('pagarValor').textContent = valorEstimado.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+                document.getElementById('pagarPeriodo').textContent = periodo;
+                document.getElementById('pagarTipo').textContent = baseCalculo;
+                document.getElementById('pagarSegmento').textContent = nomeSegmento;
+                
+                // Contexto detalhado
+                document.getElementById('pagarContextContent').innerHTML = `
+                    <p style="line-height: 1.8; color: var(--off-white); margin-bottom: 1rem;">
+                        ${contexto}
+                    </p>
+                    <div style="background: rgba(255, 193, 7, 0.1); border-left: 4px solid #FFC107; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                        <p style="margin: 0; font-size: 0.95rem; color: var(--cinza); line-height: 1.7;">
+                            <strong style="color: #FFC107;"><i class="fas fa-exclamation-triangle"></i> Lembre-se:</strong><br>
+                            • Este é um <strong>simulador educacional</strong> com valores estimados<br>
+                            • Os valores reais podem variar conforme regulamentos específicos de cada entidade arrecadadora<br>
+                            • Consulte sempre os regulamentos oficiais para valores exatos<br>
+                            • A Figa <strong>NÃO cobra</strong> nem participa do processo de arrecadação
+                        </p>
+                    </div>
+                `;
+                
+                // Mostrar resultados
+                document.getElementById('pagarResults').classList.add('active');
+                
+                // Scroll suave até os resultados
+                document.getElementById('pagarResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             });
         }
     </script>

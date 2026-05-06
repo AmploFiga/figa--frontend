@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Figa | Entre em Contato</title>
+    <meta name="description" content="Entre em contato com a Figa. WhatsApp, e-mail e redes sociais. Estamos prontos para ajudar com direitos autorais musicais.">
+    <meta name="keywords" content="contato figa, whatsapp, email, pedro@amplo.app.br, atendimento, suporte">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root, [data-theme="figa"] {
+            --primary: #0A1E35;
+            --secondary: #14B8A6;
+            --accent: #A3E635;
+            --background: #0F1419;
+            --surface: #1A2332;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            
+            --azul-petroleo: #0E2A47;
+            --verde-esmeralda: #1CB5A3;
+            --lima-neon: #B7F000;
+            --off-white: #F6F7F9;
+            --cinza: #707A8A;
+            --preto: #0B0D10;
+        }
+        
+        [data-theme="light"] {
+            --primary: #1E293B;
+            --secondary: #0EA5E9;
+            --accent: #10B981;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --border: #CBD5E1;
+            
+            --azul-petroleo: #F8FAFC;
+            --verde-esmeralda: #0EA5E9;
+            --lima-neon: #10B981;
+            --off-white: #0F172A;
+            --cinza: #64748B;
+            --preto: #1E293B;
+        }
+        
+        [data-theme="dark"] {
+            --primary: #F8FAFC;
+            --secondary: #22D3EE;
+            --accent: #A3E635;
+            --background: #0F172A;
+            --surface: #1E293B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border: #334155;
+            
+            --azul-petroleo: #0F172A;
+            --verde-esmeralda: #22D3EE;
+            --lima-neon: #A3E635;
+            --off-white: #F1F5F9;
+            --cinza: #94A3B8;
+            --preto: #1E293B;
+        }
+        
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+            
+            --azul-petroleo: #FFFBF5;
+            --verde-esmeralda: #2563EB;
+            --lima-neon: #059669;
+            --off-white: #111827;
+            --cinza: #6B7280;
+            --preto: #111827;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-top: 80px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        * {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            hyphens: auto;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 30, 53, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--lima-neon);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--lima-neon);
+        }
+        
+        .cta-button {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: var(--lima-neon);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.3);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--off-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(10, 30, 53, 0.5);
+            border-radius: 12px;
+        }
+        
+        [data-theme="light"] .theme-switcher {
+            background: rgba(248, 250, 252, 0.8);
+        }
+        
+        [data-theme="dark"] .theme-switcher {
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        [data-theme="jornal"] .theme-switcher {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5E5;
+        }
+        
+        .theme-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .theme-btn:hover {
+            background: var(--secondary);
+            color: var(--surface);
+        }
+        
+        .theme-btn.active {
+            background: var(--secondary);
+            color: var(--surface);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 1rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--cinza);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .contact-card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--verde-esmeralda);
+            box-shadow: 0 20px 40px rgba(20, 184, 166, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--lima-neon);
+        }
+        
+        .contact-card p {
+            color: var(--cinza);
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--verde-esmeralda);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--verde-esmeralda);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .contact-link:hover {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(183, 240, 0, 0.05));
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--verde-esmeralda);
+            margin-top: 3rem;
+        }
+        
+        .info-box h3 {
+            color: var(--lima-neon);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info-box li {
+            padding: 0.75rem 0;
+            color: var(--off-white);
+            font-size: 1.1rem;
+        }
+        
+        .info-box li i {
+            color: var(--verde-esmeralda);
+            margin-right: 0.75rem;
+            width: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 3rem 1.5rem;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--azul-petroleo);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem;
+                gap: 1rem;
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                word-wrap: break-word;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .contact-card {
+                padding: 2rem;
+            }
+            
+            .contact-icon {
+                font-size: 2.5rem;
+            }
+            
+            .contact-link {
+                font-size: 1rem;
+                padding: 0.65rem 1.25rem;
+            }
+            
+            .info-box {
+                padding: 2rem;
+            }
+            
+            .info-box h3 {
+                font-size: 1.5rem;
+            }
+            
+            .info-box li {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .contact-card {
+                padding: 1.5rem;
+            }
+            
+            .contact-icon {
+                font-size: 2rem;
+            }
+            
+            .info-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="figa">
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-hand-rock"></i>
+                <span>Figa</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Portal</a></li>
+                <li><a href="quem-somos.html">Quem Somos</a></li>
+                <li><a href="sistemas.html">Sistemas</a></li>
+                <li><a href="como-receber.html">Como Receber</a></li>
+                <li><a href="simulador.html">Simulador</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li>
+                    <div class="theme-switcher">
+                        <button class="theme-btn" data-theme="light" title="Tema Claro">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="theme-btn active" data-theme="figa" title="Tema Figa">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="dark" title="Tema Escuro">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
+                    </div>
+                </li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
+            </ul>
+            
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1><i class="fas fa-comments"></i> Entre em Contato</h1>
+            <p class="subtitle">Estamos prontos para ajudar você</p>
+            <p>Nossa equipe está disponível para esclarecer dúvidas, agendar demonstrações e apresentar nossas soluções em gestão de direitos autorais musicais.</p>
+        </section>
+
+        <!-- Contact Cards -->
+        <div class="contact-grid">
+            <!-- WhatsApp -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>Fale diretamente com nossa equipe via WhatsApp. Resposta rápida e atendimento personalizado.</p>
+                <a href="https://wa.me/5521991966325" class="contact-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    +55 (21) 99196-6325
+                </a>
+            </div>
+
+            <!-- E-mail -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>E-mail</h3>
+                <p>Envie suas dúvidas, sugestões ou solicitações por e-mail. Respondemos em até 24 horas.</p>
+                <a href="mailto:pedro@amplo.app.br" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    pedro@amplo.app.br
+                </a>
+            </div>
+
+            <!-- Instagram -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>Siga-nos no Instagram para novidades, dicas e conteúdos sobre direitos autorais musicais.</p>
+                <a href="https://instagram.com/figa.app.br" class="contact-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                    @figa.app.br
+                </a>
+            </div>
+
+            <!-- Cadastro -->
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Cadastro</h3>
+                <p>Quer conhecer nossos sistemas? Cadastre-se e agende uma demonstração personalizada.</p>
+                <a href="cadastro.html" class="contact-link">
+                    <i class="fas fa-user-plus"></i>
+                    Cadastre-se Agora
+                </a>
+            </div>
+        </div>
+
+        <!-- Informações Adicionais -->
+        <div class="info-box">
+            <h3><i class="fas fa-info-circle"></i> Como Podemos Ajudar</h3>
+            <ul>
+                <li><i class="fas fa-check-circle"></i> <strong>Demonstração:</strong> Agende uma apresentação dos nossos sistemas de gestão de direitos</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Consultoria:</strong> Tire dúvidas sobre arrecadação, distribuição e análise de dados</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Suporte Técnico:</strong> Ajuda com uso das ferramentas e relatórios</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Parcerias:</strong> Converse sobre integração de sistemas e parcerias comerciais</li>
+                <li><i class="fas fa-check-circle"></i> <strong>Educacional:</strong> Informações sobre direitos autorais, associações e processos</li>
+            </ul>
+        </div>
+
+        <!-- Horário de Atendimento -->
+        <div class="info-box" style="margin-top: 2rem;">
+            <h3><i class="fas fa-clock"></i> Horário de Atendimento</h3>
+            <ul>
+                <li><i class="fas fa-calendar-day"></i> <strong>Segunda a Sexta:</strong> 9h às 18h</li>
+                <li><i class="fas fa-calendar-week"></i> <strong>WhatsApp:</strong> Respostas em até 2 horas (horário comercial)</li>
+                <li><i class="fas fa-envelope"></i> <strong>E-mail:</strong> Respostas em até 24 horas úteis</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Theme Switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const body = document.body;
+        
+        const savedTheme = localStorage.getItem('figa-theme') || 'figa';
+        body.setAttribute('data-theme', savedTheme);
+        updateActiveThemeButton(savedTheme);
+        
+        themeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('figa-theme', theme);
+                updateActiveThemeButton(theme);
+            });
+        });
+        
+        function updateActiveThemeButton(theme) {
+            themeButtons.forEach(btn => {
+                if (btn.getAttribute('data-theme') === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

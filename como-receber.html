@@ -44,6 +44,24 @@
             --border: #27272A;
         }
         
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+            
+            --azul-petroleo: #FFFBF5;
+            --verde-esmeralda: #2563EB;
+            --lima-neon: #059669;
+            --off-white: #111827;
+            --cinza: #6B7280;
+            --preto: #111827;
+        }
+        
         * {
             margin: 0;
             padding: 0;
@@ -162,6 +180,11 @@
         
         [data-theme="dark"] .theme-switcher {
             background: rgba(10, 10, 10, 0.8);
+        }
+        
+        [data-theme="jornal"] .theme-switcher {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5E5;
         }
         
         .theme-btn {
@@ -373,9 +396,14 @@
                         <button class="theme-btn" data-theme="dark" title="Tema Escuro">
                             <i class="fas fa-moon"></i>
                         </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
             </ul>
         </div>
     </nav>
@@ -412,17 +440,20 @@
                 <div class="timeline-number">2</div>
                 <div class="timeline-content">
                     <h3>Filiação em Associação</h3>
-                    <p>Para receber direitos de execução pública, você deve estar filiado a uma associação de música reconhecida pelo ECAD.</p>
-                    <ul>
-                        <li><i class="fas fa-check"></i><strong>SBACEM:</strong> Sociedade Brasileira de Autores, Compositores e Escritores de Música</li>
-                        <li><i class="fas fa-check"></i><strong>UBC:</strong> União Brasileira de Compositores</li>
-                        <li><i class="fas fa-check"></i><strong>ABRAMUS:</strong> Associação Brasileira de Música e Artes</li>
-                        <li><i class="fas fa-check"></i><strong>AMAR:</strong> Associação de Músicos, Arranjadores e Regentes</li>
-                        <li><i class="fas fa-check"></i><strong>Outras:</strong> SICAM, ASSIM, SBACEM, etc.</li>
-                    </ul>
+                    <p>Para receber direitos de execução pública, você deve estar filiado a uma associação de música reconhecida:</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+                        <div><i class="fas fa-check"></i> <strong>ABRAMUS</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>AMAR</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>ASSIM</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>ANACIM</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>SBACEM</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>SICAM</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>SOCINPRO</strong></div>
+                        <div><i class="fas fa-check"></i> <strong>UBC</strong></div>
+                    </div>
                     <div class="alert-box" style="margin-top: 2rem; background: rgba(20, 184, 166, 0.1); border-color: var(--secondary);">
-                        <h3 style="color: var(--secondary);"><i class="fas fa-info-circle"></i> Dica</h3>
-                        <p>Cada associação tem suas características, taxas e formas de distribuição. Pesquise bem antes de escolher. Algumas oferecem adiantamentos, outras têm distribuição mais rápida.</p>
+                        <h3 style="color: var(--secondary);"><i class="fas fa-info-circle"></i> Informação</h3>
+                        <p>Cada associação possui características específicas. Pesquise antes de se filiar.</p>
                     </div>
                 </div>
             </div>
@@ -509,6 +540,72 @@
                         <li><i class="fas fa-check"></i><strong>Forma de pagamento:</strong> Transferência bancária, PIX, PayPal</li>
                     </ul>
                 </div>
+            </div>
+        </div>
+
+        <!-- Simulador Integrado -->
+        <div style="margin-top: 5rem; padding: 3rem; background: linear-gradient(135deg, var(--surface) 0%, var(--primary) 100%); border-radius: 20px; border: 2px solid var(--accent);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">
+                <i class="fas fa-calculator" style="color: var(--accent);"></i> Simule Seus Royalties
+            </h2>
+            <p style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Calcule quanto você pode receber em diferentes cenários: streaming, shows, rádio/TV e sincronização
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <!-- Card Streaming -->
+                <div style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">🎧</div>
+                    <h3 style="text-align: center; margin-bottom: 1rem; color: var(--accent);">Streaming</h3>
+                    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Calcule ganhos com Spotify, Apple Music, Deezer e mais
+                    </p>
+                    <a href="simulador.html#streaming" style="display: block; text-align: center; padding: 0.75rem; background: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                        Simular <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Card Shows -->
+                <div style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">🎤</div>
+                    <h3 style="text-align: center; margin-bottom: 1rem; color: var(--accent);">Shows & Eventos</h3>
+                    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Estime royalties de apresentações ao vivo
+                    </p>
+                    <a href="simulador.html#shows" style="display: block; text-align: center; padding: 0.75rem; background: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                        Simular <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Card Rádio & TV -->
+                <div style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">📻</div>
+                    <h3 style="text-align: center; margin-bottom: 1rem; color: var(--accent);">Rádio & TV</h3>
+                    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Calcule execuções em rádio e televisão
+                    </p>
+                    <a href="simulador.html#radio-tv" style="display: block; text-align: center; padding: 0.75rem; background: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                        Simular <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Card Sincronização -->
+                <div style="background: var(--surface); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); transition: all 0.3s ease;">
+                    <div style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">🎬</div>
+                    <h3 style="text-align: center; margin-bottom: 1rem; color: var(--accent);">Sincronização</h3>
+                    <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Estime valores para filmes, séries e publicidade
+                    </p>
+                    <a href="simulador.html#sinc" style="display: block; text-align: center; padding: 0.75rem; background: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                        Simular <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2.5rem; padding: 1.5rem; background: rgba(163, 230, 53, 0.1); border-radius: 12px; border: 1px dashed var(--accent);">
+                <p style="margin: 0; color: var(--text-primary); font-size: 0.95rem;">
+                    <i class="fas fa-info-circle" style="color: var(--accent);"></i> <strong>Simuladores educacionais</strong> - Os valores são estimativas baseadas em médias de mercado 2026
+                </p>
             </div>
         </div>
 

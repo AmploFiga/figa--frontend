@@ -551,7 +551,9 @@
                         </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="cta-button"><i class="fab fa-whatsapp"></i> Contato</a></li>
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
+                </a></li>
             </ul>
         </div>
     </nav>
@@ -747,24 +749,43 @@
             submitButton.disabled = true;
             submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Enviando...';
             
-            // Simular delay de envio
+            // Coletar dados do formulário
+            const formData = new FormData(form);
+            const nome = formData.get('nome');
+            const telefone = formData.get('telefone');
+            const email = formData.get('email');
+            const documento = formData.get('documento');
+            const perfil = formData.get('perfil');
+            const experiencia = formData.get('experiencia');
+            const associacao = formData.get('associacao');
+            const numeroObras = formData.get('numero-obras');
+            const interesse = formData.get('interesse');
+            const mensagem = formData.get('mensagem');
+            
+            // Montar mensagem para WhatsApp
+            let whatsappMsg = `*NOVO CADASTRO - FIGA*%0A%0A`;
+            whatsappMsg += `📋 *DADOS PESSOAIS*%0A`;
+            whatsappMsg += `Nome: ${nome}%0A`;
+            whatsappMsg += `Email: ${email}%0A`;
+            whatsappMsg += `Telefone: ${telefone}%0A`;
+            if (documento) whatsappMsg += `CPF/CNPJ: ${documento}%0A`;
+            whatsappMsg += `%0A👤 *PERFIL PROFISSIONAL*%0A`;
+            whatsappMsg += `Perfil: ${perfil}%0A`;
+            if (experiencia) whatsappMsg += `Experiência: ${experiencia}%0A`;
+            if (associacao) whatsappMsg += `Associação: ${associacao}%0A`;
+            if (numeroObras) whatsappMsg += `Nº de Obras: ${numeroObras}%0A`;
+            if (interesse) whatsappMsg += `Interesse: ${interesse}%0A`;
+            if (mensagem) whatsappMsg += `%0A💬 *MENSAGEM*%0A${mensagem}%0A`;
+            
+            // Enviar delay e redirecionar
             setTimeout(() => {
                 form.style.display = 'none';
                 successMessage.classList.add('active');
-                
-                // Scroll to success message
                 successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 
-                // Opcional: Enviar dados via WhatsApp
-                const formData = new FormData(form);
-                const nome = formData.get('nome');
-                const telefone = formData.get('telefone');
-                const email = formData.get('email');
-                const perfil = formData.get('perfil');
-                
-                // Você pode descomentar esta linha para redirecionar ao WhatsApp
-                // window.open(`https://wa.me/5521991966325?text=Olá! Sou ${nome}, me cadastrei no site da Figa.%0A%0AEmail: ${email}%0ATelefone: ${telefone}%0APerfil: ${perfil}`, '_blank');
-            }, 2000);
+                // Enviar dados via WhatsApp
+                window.open(`https://wa.me/5521991966325?text=${whatsappMsg}`, '_blank');
+            }, 1500);
         });
         
         // Theme Switcher

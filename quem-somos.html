@@ -71,6 +71,24 @@
             --preto: #000000;
         }
         
+        /* Jornal Theme - Otimizado para leitura */
+        [data-theme="jornal"] {
+            --primary: #111827;
+            --secondary: #2563EB;
+            --accent: #059669;
+            --background: #FFFBF5;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #4B5563;
+            --border: #D1D5DB;
+            --azul-petroleo: #FFFBF5;
+            --verde-esmeralda: #2563EB;
+            --lima-neon: #059669;
+            --off-white: #111827;
+            --cinza: #6B7280;
+            --preto: #111827;
+        }
+        
         html {
             scroll-behavior: smooth;
         }
@@ -222,6 +240,11 @@
             background: rgba(10, 10, 10, 0.8);
         }
         
+        [data-theme="jornal"] .theme-switcher {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E5E5;
+        }
+        
         .theme-btn {
             padding: 0.5rem 0.75rem;
             border: none;
@@ -354,6 +377,155 @@
         
         .amuleto {
             background: linear-gradient(180deg, var(--azul-petroleo) 0%, #0a1f35 100%);
+        }
+        
+        .fundador {
+            background: linear-gradient(180deg, #0a1f35 0%, rgba(14, 42, 71, 0.95) 100%);
+            padding: 100px 0;
+        }
+        
+        .fundador-content {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        .fundador-image {
+            position: relative;
+        }
+        
+        .fundador-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(20, 184, 166, 0.3);
+            border: 3px solid var(--verde-esmeralda);
+        }
+        
+        .fundador-badge {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--verde-esmeralda), var(--lima-neon));
+            color: var(--azul-petroleo);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.4);
+        }
+        
+        .fundador-info h3 {
+            font-size: 2.5rem;
+            color: var(--lima-neon);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cargo {
+            font-size: 1.2rem;
+            color: var(--verde-esmeralda);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .bio {
+            background: rgba(20, 184, 166, 0.05);
+            border-left: 4px solid var(--verde-esmeralda);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .bio p {
+            color: var(--off-white);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .bio p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .bio strong {
+            color: var(--lima-neon);
+        }
+        
+        .fundador-expertise {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .expertise-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(183, 240, 0, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(183, 240, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .expertise-item:hover {
+            background: rgba(183, 240, 0, 0.1);
+            border-color: var(--lima-neon);
+            transform: translateX(5px);
+        }
+        
+        .expertise-item i {
+            color: var(--verde-esmeralda);
+            font-size: 1.5rem;
+        }
+        
+        .expertise-item span {
+            color: var(--off-white);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .fundador-contact {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-linkedin, .btn-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-linkedin {
+            background: #0A66C2;
+            color: white;
+        }
+        
+        .btn-linkedin:hover {
+            background: #004182;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(10, 102, 194, 0.4);
+        }
+        
+        .btn-email {
+            background: var(--verde-esmeralda);
+            color: var(--azul-petroleo);
+        }
+        
+        .btn-email:hover {
+            background: var(--lima-neon);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(183, 240, 0, 0.4);
         }
         
         .diferenciacao {
@@ -534,6 +706,73 @@
             section {
                 padding: 60px 0;
             }
+            
+            .fundador-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .fundador-image {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .fundador-info h3 {
+                font-size: 2rem;
+                text-align: center;
+            }
+            
+            .cargo {
+                text-align: center;
+                font-size: 1.1rem;
+            }
+            
+            .fundador-expertise {
+                grid-template-columns: 1fr;
+            }
+            
+            .fundador-contact {
+                flex-direction: column;
+            }
+            
+            .btn-linkedin, .btn-email {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .fundador {
+                padding: 60px 0;
+            }
+            
+            .fundador-image {
+                max-width: 280px;
+            }
+            
+            .fundador-info h3 {
+                font-size: 1.75rem;
+            }
+            
+            .cargo {
+                font-size: 1rem;
+            }
+            
+            .bio {
+                padding: 1.5rem;
+            }
+            
+            .bio p {
+                font-size: 1rem;
+            }
+            
+            .expertise-item {
+                padding: 0.75rem;
+            }
+            
+            .expertise-item span {
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
@@ -567,10 +806,13 @@
                         <button class="theme-btn" data-theme="dark" title="Tema Escuro">
                             <i class="fas fa-moon"></i>
                         </button>
+                        <button class="theme-btn" data-theme="jornal" title="Tema Jornal">
+                            <i class="fas fa-newspaper"></i>
+                        </button>
                     </div>
                 </li>
-                <li><a href="https://wa.me/5521991966325" class="nav-cta" target="_blank">
-                    <i class="fab fa-whatsapp"></i> Contato
+                <li><a href="contato.html" class="nav-cta">
+                    <i class="fas fa-envelope"></i> Contato
                 </a></li>
             </ul>
             
@@ -613,6 +855,66 @@
                     <i class="fas fa-rocket card-icon"></i>
                     <h3>Missão</h3>
                     <p>Proteger, otimizar e valorizar o patrimônio musical através de inteligência de dados e expertise especializada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="wave-divider"></div>
+    
+    <!-- FUNDADOR -->
+    <section class="fundador">
+        <div class="container">
+            <h2 class="section-title">Quem está por trás da <span>Figa</span></h2>
+            <div class="fundador-content">
+                <div class="fundador-image">
+                    <img src="https://www.genspark.ai/api/files/s/mU311sQQ" alt="Pedro Figueira - Fundador da Figa" loading="lazy">
+                    <div class="fundador-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Fundador</span>
+                    </div>
+                </div>
+                <div class="fundador-info">
+                    <h3>Pedro Figueira</h3>
+                    <p class="cargo">Fundador e Gestor de Operações | Especialista em Dados Musicais</p>
+                    
+                    <div class="bio">
+                        <p><strong>Profissional multidisciplinar com experiência única no mercado de direitos autorais musicais.</strong> Ao longo de sua trajetória, Pedro trabalhou em diferentes frentes do ecossistema musical brasileiro, adquirindo uma visão 360° do mercado.</p>
+                        
+                        <p>Sua experiência no <strong>ECAD</strong> foi fundamental: atuou tanto na <strong>arrecadação</strong> quanto na <strong>distribuição</strong> de direitos autorais, compreendendo profundamente os desafios e processos de cada etapa. Essa vivência prática lhe proporcionou conhecimento íntimo dos regulamentos, sistemas e particularidades do mercado brasileiro.</p>
+                        
+                        <p>Paralelamente, desenvolveu expertise em <strong>cruzamento de informações</strong> e <strong>análise de grandes volumes de dados</strong>, trabalhando com tecnologias avançadas de Business Intelligence (BI) e geoprocessamento. É sócio conselheiro da <strong><a href="https://geosemfronteiras.org" target="_blank" style="color: var(--lima-neon);">geosemfronteiras.org</a></strong>, organização focada em ensino e desenvolvimento de profissionais em inteligência de dados, tecnologias e inteligência artificial.</p>
+                        
+                        <p>Na Figa, Pedro une sua <strong>experiência prática em direitos autorais</strong> com sua <strong>expertise técnica em dados</strong>, criando soluções que trazem clareza, inteligência e justiça para compositores, artistas e titulares de direitos.</p>
+                    </div>
+                    
+                    <div class="fundador-expertise">
+                        <div class="expertise-item">
+                            <i class="fas fa-music"></i>
+                            <span>Arrecadação & Distribuição de Direitos</span>
+                        </div>
+                        <div class="expertise-item">
+                            <i class="fas fa-database"></i>
+                            <span>Big Data & Cruzamento de Informações</span>
+                        </div>
+                        <div class="expertise-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Business Intelligence & Analytics</span>
+                        </div>
+                        <div class="expertise-item">
+                            <i class="fas fa-globe"></i>
+                            <span>Geoprocessamento & Dados Geoespaciais</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fundador-contact">
+                        <a href="https://www.linkedin.com/in/pedro-figueira-4a6a36190" target="_blank" class="btn-linkedin">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="mailto:pedro@amplo.app.br" class="btn-email">
+                            <i class="fas fa-envelope"></i> Contato
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -678,12 +980,13 @@
                 </div>
                 <div class="card-servico">
                     <i class="fas fa-handshake card-icon"></i>
-                    <h3>CONSULTORIA</h3>
+                    <h3>CONSULTORIA & PARCERIA</h3>
                     <ul>
-                        <li>Auditoria completa de metadados</li>
-                        <li>Estratégia de distribuição digital</li>
-                        <li>Otimização de receitas</li>
-                        <li>Assessoria em direitos autorais</li>
+                        <li>Consultoria focada em ROI e valor agregado</li>
+                        <li>Parceria estratégica para crescimento do negócio</li>
+                        <li>Auditoria completa de metadados e receitas</li>
+                        <li>Estratégia de distribuição e otimização</li>
+                        <li>Assessoria especializada em direitos autorais</li>
                     </ul>
                 </div>
             </div>
@@ -741,15 +1044,16 @@
                 <div class="footer-section">
                     <h4>Educação</h4>
                     <a href="distribuicao.html">Distribuição de Direitos</a>
-                    <a href="arrecadacao.html">Arrecadação</a>
+                    <a href="como-pagar.html">Como Pagar</a>
                     <a href="blog.html">Blog</a>
                 </div>
                 
                 <div class="footer-section">
                     <h4>Contato</h4>
-                    <a href="https://wa.me/5521991966325" target="_blank">WhatsApp: (21) 99196-6325</a>
-                    <a href="mailto:pedro@amplo.app.br">pedro@amplo.app.br</a>
-                    <a href="https://figa.app.br">figa.app.br</a>
+                    <a href="https://wa.me/5521991966325" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: (21) 99196-6325</a>
+                    <a href="mailto:pedro@amplo.app.br"><i class="fas fa-envelope"></i> pedro@amplo.app.br</a>
+                    <a href="https://instagram.com/figa.app.br" target="_blank"><i class="fab fa-instagram"></i> @figa.app.br</a>
+                    <a href="https://figa.app.br"><i class="fas fa-globe"></i> figa.app.br</a>
                 </div>
             </div>
             
