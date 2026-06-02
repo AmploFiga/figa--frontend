@@ -1,92 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar/Navbar'
 import Footer from '@/components/Footer/Footer'
+import { api } from '@/lib/api'
 import styles from './page.module.css'
 import {
   Newspaper, Database, LayoutGrid, Smartphone, Globe, Bot,
   Scale, BookOpen, User, Calendar, Info, ArrowRight,
   MailOpen, Send, Lock, SquarePen, Linkedin, PenLine,
-  Calculator, HandCoins, FileText
+  Calculator, HandCoins, FileText, Heart, MessageCircle, Loader2
 } from 'lucide-react'
-
-const POSTS = [
-  {
-    category: 'ia-direitos',
-    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=220&fit=crop',
-    alt: 'IA e Música',
-    label: '🤖 IA & Direitos',
-    title: 'O Futuro dos Direitos Autorais na Era da IA',
-    author: { icon: <User size={14} />, name: 'Pedro Figueira' },
-    date: '05 Mai 2026',
-    disclaimer: null,
-    excerpt: 'Com o avanço das ferramentas de IA generativa, o debate sobre autoria e distribuição de royalties nunca foi tão urgente. Análise completa sobre as implicações legais e econômicas...',
-    linkLabel: 'Ler artigo completo'
-  },
-  {
-    category: 'noticias',
-    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=220&fit=crop',
-    alt: 'Spotify',
-    label: '📰 Notícias',
-    title: 'Spotify Anuncia Novas Ferramentas para Artistas',
-    author: { icon: <Bot size={14} />, name: 'Figa IA' },
-    date: '04 Mai 2026',
-    disclaimer: <><strong>Fonte:</strong> Informações públicas oficiais do Spotify, analisadas e consolidadas por IA</>,
-    excerpt: 'Plataforma lança dashboard avançado com análises de dados em tempo real e recomendações baseadas em IA para otimização de distribuição...',
-    linkLabel: 'Ler mais'
-  },
-  {
-    category: 'juridico',
-    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400&h=220&fit=crop',
-    alt: 'Jurídico',
-    label: '⚖️ Jurídico',
-    title: 'Guia: Como Regularizar Seu Estabelecimento',
-    author: { icon: <Bot size={14} />, name: 'Figa IA' },
-    date: '02 Mai 2026',
-    disclaimer: <><strong>Fonte:</strong> Lei 9.610/98 e regulamentos oficiais públicos do ECAD (2026)</>,
-    excerpt: 'Passo a passo completo para estabelecimentos comerciais regularizarem o pagamento de direitos autorais conforme a legislação brasileira...',
-    linkLabel: 'Ler mais'
-  },
-  {
-    category: 'legislacao',
-    image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=400&h=220&fit=crop',
-    alt: 'Lei',
-    label: '📚 Legislação',
-    title: 'Lei 9.610/98: Guia Completo Atualizado',
-    author: { icon: <Bot size={14} />, name: 'Figa IA' },
-    date: '30 Abr 2026',
-    disclaimer: <><strong>Fonte:</strong> Texto oficial da Lei 9.610/98 (Planalto.gov.br)</>,
-    excerpt: 'Texto completo da Lei de Direitos Autorais com comentários atualizados e exemplos práticos de aplicação no mercado musical brasileiro...',
-    linkLabel: 'Ler mais'
-  },
-  {
-    category: 'ia-direitos',
-    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=220&fit=crop',
-    alt: 'IA',
-    label: '🤖 IA & Direitos',
-    title: 'Quem é o Autor de uma Música Criada por IA?',
-    author: { icon: <Bot size={14} />, name: 'Figa IA' },
-    date: '28 Abr 2026',
-    disclaimer: <><strong>Fonte:</strong> Jurisprudência pública + legislação comparada internacional</>,
-    excerpt: 'Análise jurídica sobre autoria em obras geradas por inteligência artificial e as implicações para o mercado musical e distribuição de royalties...',
-    linkLabel: 'Ler mais'
-  },
-  {
-    category: 'juridico',
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=220&fit=crop',
-    alt: 'Royalties',
-    label: '⚖️ Jurídico',
-    title: 'Como Recuperar Royalties Não Pagos',
-    author: { icon: <Bot size={14} />, name: 'Figa IA' },
-    date: '25 Abr 2026',
-    disclaimer: <><strong>Fonte:</strong> Lei 9.610/98 + procedimentos oficiais das associações</>,
-    excerpt: 'Orientações práticas e jurídicas para compositores e artistas que suspeitam não ter recebido todos os seus direitos autorais devidos...',
-    linkLabel: 'Ler mais'
-  }
-]
 
 const VIEW_MODES = [
   { id: 'grid', icon: <LayoutGrid size={16} />, label: 'Grid' },
@@ -94,13 +20,13 @@ const VIEW_MODES = [
   { id: 'app', icon: <Smartphone size={16} />, label: 'App' }
 ]
 
-const CATEGORIES = [
-  { id: 'todos', icon: <LayoutGrid size={14} />, label: 'Todos' },
-  { id: 'noticias', icon: <Globe size={14} />, label: 'Notícias' },
-  { id: 'ia-direitos', icon: <Bot size={14} />, label: 'IA' },
-  { id: 'juridico', icon: <Scale size={14} />, label: 'Jurídico' },
-  { id: 'legislacao', icon: <BookOpen size={14} />, label: 'Legislação' }
-]
+// Ícone por slug de categoria (fallback genérico quando não mapeado).
+const CATEGORY_ICONS = {
+  noticias: <Globe size={14} />,
+  'ia-direitos': <Bot size={14} />,
+  juridico: <Scale size={14} />,
+  legislacao: <BookOpen size={14} />,
+}
 
 const COLUNISTAS = [
   {
@@ -122,21 +48,83 @@ const COLUNISTAS = [
   }
 ]
 
+const FALLBACK_IMAGE =
+  'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=220&fit=crop'
+
+function formatDate(value) {
+  if (!value) return ''
+  try {
+    return new Date(value).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    })
+  } catch (_e) {
+    return ''
+  }
+}
+
 export default function Blog() {
   const [view, setView] = useState('grid')
   const [filter, setFilter] = useState('todos')
   const [search, setSearch] = useState('')
   const [newsletterEmail, setNewsletterEmail] = useState('')
 
-  const filteredPosts = POSTS.filter((post) => {
-    const matchCategory = filter === 'todos' || post.category.includes(filter)
-    const term = search.toLowerCase()
-    const matchSearch =
-      term === '' ||
-      post.title.toLowerCase().includes(term) ||
-      post.excerpt.toLowerCase().includes(term)
-    return matchCategory && matchSearch
-  })
+  const [categories, setCategories] = useState([])
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  // Carrega categorias uma vez.
+  useEffect(() => {
+    let active = true
+    api.categories
+      .list()
+      .then((data) => {
+        if (active) setCategories(Array.isArray(data) ? data : [])
+      })
+      .catch(() => {
+        if (active) setCategories([])
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  // Carrega posts quando o filtro ou a busca mudam (com debounce na busca).
+  const loadPosts = useCallback(async (categorySlug, searchTerm) => {
+    setLoading(true)
+    setError(null)
+    try {
+      const { data } = await api.posts.list({
+        categorySlug: categorySlug === 'todos' ? undefined : categorySlug,
+        search: searchTerm || undefined,
+        limit: 24,
+      })
+      setPosts(Array.isArray(data) ? data : [])
+    } catch (_e) {
+      setError('Não foi possível carregar os artigos. Tente novamente em instantes.')
+      setPosts([])
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    const handle = setTimeout(() => {
+      loadPosts(filter, search)
+    }, 300)
+    return () => clearTimeout(handle)
+  }, [filter, search, loadPosts])
+
+  const categoryButtons = [
+    { slug: 'todos', icon: <LayoutGrid size={14} />, label: 'Todos' },
+    ...categories.map((cat) => ({
+      slug: cat.slug,
+      icon: CATEGORY_ICONS[cat.slug] || <Newspaper size={14} />,
+      label: cat.label || cat.name,
+    })),
+  ]
 
   const subscribeNewsletter = () => {
     if (!newsletterEmail || !newsletterEmail.includes('@')) {
@@ -180,11 +168,11 @@ export default function Blog() {
           </div>
 
           <div className={styles.categoryFilter}>
-            {CATEGORIES.map((cat) => (
+            {categoryButtons.map((cat) => (
               <button
-                key={cat.id}
-                className={`${styles.categoryBtn} ${filter === cat.id ? styles.categoryBtnActive : ''}`}
-                onClick={() => setFilter(cat.id)}
+                key={cat.slug}
+                className={`${styles.categoryBtn} ${filter === cat.slug ? styles.categoryBtnActive : ''}`}
+                onClick={() => setFilter(cat.slug)}
               >
                 {cat.icon} {cat.label}
               </button>
@@ -200,35 +188,88 @@ export default function Blog() {
               view === 'grid' ? styles.gridView : view === 'jornal' ? styles.jornalView : styles.appView
             }`}
           >
-            {filteredPosts.map((post, i) => (
-              <motion.article
-                key={i}
-                className={styles.postCard}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <img src={post.image} alt={post.alt} className={styles.postImage} />
-                <div className={styles.postContent}>
-                  <span className={styles.postCategory}>{post.label}</span>
-                  <h3 className={styles.postTitle}>{post.title}</h3>
-                  <div className={styles.postMeta}>
-                    <span>{post.author.icon} {post.author.name}</span>
-                    <span><Calendar size={14} /> {post.date}</span>
-                  </div>
-                  {post.disclaimer && (
-                    <div className={styles.postDisclaimer}>
-                      <Info size={14} /> {post.disclaimer}
+            {loading && (
+              <div className={styles.stateBox}>
+                <Loader2 className={styles.spinner} size={32} />
+                <p>Carregando artigos...</p>
+              </div>
+            )}
+
+            {!loading && error && (
+              <div className={styles.stateBox}>
+                <Info size={32} />
+                <p>{error}</p>
+              </div>
+            )}
+
+            {!loading && !error && posts.length === 0 && (
+              <div className={styles.stateBox}>
+                <Newspaper size={32} />
+                <p>Nenhum artigo encontrado para os filtros selecionados.</p>
+              </div>
+            )}
+
+            {!loading && !error && posts.map((post, i) => {
+              const categoryLabel = post.category
+                ? (post.category.label || post.category.name)
+                : null
+              const authorName = post.author ? post.author.name : 'Figa'
+              const isAi = post.isAiGenerated
+
+              return (
+                <motion.article
+                  key={post.id || post.slug || i}
+                  className={styles.postCard}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                >
+                  <Link href={`/blog/${post.slug}`} className={styles.cardLink}>
+                    <img
+                      src={post.coverImage || FALLBACK_IMAGE}
+                      alt={post.title || 'Artigo'}
+                      className={styles.postImage}
+                    />
+                    <div className={styles.postContent}>
+                      {categoryLabel && (
+                        <span className={styles.postCategory}>{categoryLabel}</span>
+                      )}
+                      <h3 className={styles.postTitle}>{post.title}</h3>
+                      <div className={styles.postMeta}>
+                        <span>
+                          {isAi ? <Bot size={14} /> : <User size={14} />} {authorName}
+                        </span>
+                        {post.publishedAt && (
+                          <span><Calendar size={14} /> {formatDate(post.publishedAt)}</span>
+                        )}
+                      </div>
+                      {post.source && (
+                        <div className={styles.postDisclaimer}>
+                          <Info size={14} /> <span><strong>Fonte:</strong> {post.source}</span>
+                        </div>
+                      )}
+                      {post.excerpt && (
+                        <p className={styles.postExcerpt}>{post.excerpt}</p>
+                      )}
+                      <div className={styles.postFooter}>
+                        <span className={styles.postLink}>
+                          Ler artigo completo <ArrowRight size={16} />
+                        </span>
+                        <div className={styles.postStats}>
+                          {typeof post.likesCount === 'number' && (
+                            <span><Heart size={14} /> {post.likesCount}</span>
+                          )}
+                          {typeof post.commentsCount === 'number' && (
+                            <span><MessageCircle size={14} /> {post.commentsCount}</span>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  )}
-                  <p className={styles.postExcerpt}>{post.excerpt}</p>
-                  <a href="#" className={styles.postLink}>
-                    {post.linkLabel} <ArrowRight size={16} />
-                  </a>
-                </div>
-              </motion.article>
-            ))}
+                  </Link>
+                </motion.article>
+              )
+            })}
           </div>
 
           {/* Sidebar */}

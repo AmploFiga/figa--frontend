@@ -166,6 +166,14 @@
   box-shadow: 0 10px 30px rgba(163, 230, 53, 0.2);
 }
 
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
 .postImage {
   width: 100%;
   height: 220px;
@@ -244,7 +252,7 @@
 }
 
 /* App View Specific */
-.appView .postCard {
+.appView .cardLink {
   display: grid;
   grid-template-columns: 200px 1fr;
 }
@@ -252,6 +260,54 @@
 .appView .postImage {
   height: 100%;
   min-height: 180px;
+}
+
+/* Post footer (link + stats) */
+.postFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.postStats {
+  display: flex;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.postStats span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Loading / empty / error states */
+.stateBox {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.stateBox svg {
+  color: var(--accent);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* Sidebar */
@@ -620,7 +676,7 @@
     gap: 1.5rem;
   }
 
-  .appView .postCard {
+  .appView .cardLink {
     grid-template-columns: 1fr;
   }
 

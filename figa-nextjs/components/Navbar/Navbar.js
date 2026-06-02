@@ -2,11 +2,15 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import styles from './Navbar.module.css'
-import { Sun, Moon, Palette, Menu, X } from 'lucide-react'
+import { Sun, Moon, Palette, Menu, X, LayoutDashboard, LogOut, LogIn } from 'lucide-react'
 import FigaIcon from '@/components/FigaIcon/FigaIcon'
+import { useAuth } from '@/context/AuthContext'
 
 export default function Navbar() {
+  const router = useRouter()
+  const { isAuthenticated, user, hasRole, logout } = useAuth()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [theme, setTheme] = useState('figa')
@@ -27,6 +31,21 @@ export default function Navbar() {
     localStorage.setItem('figa-theme', newTheme)
     document.body.setAttribute('data-theme', newTheme)
   }
+
+  const handleLogout = async () => {
+    setIsMenuOpen(false)
+    await logout()
+    router.push('/')
+  }
+
+  const initials = (user?.name || user?.email || '?')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join('')
+
+  const isStaff = hasRole('admin', 'editor', 'author')
 
   return (
     <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
@@ -69,10 +88,35 @@ export default function Navbar() {
           </li>
 
           <li>
-            <Link href="/contato" className={styles.cta}>
+            <Link href="/contato" className={styles.cta} onClick={() => setIsMenuOpen(false)}>
               Contato
             </Link>
           </li>
+
+          {!isAuthenticated && (
+            <li>
+              <Link href="/login" className={styles.authLink} onClick={() => setIsMenuOpen(false)}>
+                <LogIn size={16} /> Entrar
+              </Link>
+            </li>
+          )}
+
+          {isAuthenticated && (
+            <li className={styles.authArea}>
+              {isStaff && (
+                <Link href="/painel" className={styles.authLink} onClick={() => setIsMenuOpen(false)}>
+                  <LayoutDashboard size={16} /> Painel
+                </Link>
+              )}
+              <span className={styles.userBadge} title={user?.name || user?.email}>
+                <span className={styles.avatar}>{initials}</span>
+                <span className={styles.userName}>{user?.name || user?.email}</span>
+              </span>
+              <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
+                <LogOut size={16} /> Sair
+              </button>
+            </li>
+          )}
         </ul>
 
         <button className={styles.mobileToggle} onClick={() => setIsMenuOpen(!isMenuOpen)}>

@@ -1,5 +1,6 @@
 import './globals.css'
 import { Inter, Space_Grotesk } from 'next/font/google'
+import Providers from './providers'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -23,7 +24,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

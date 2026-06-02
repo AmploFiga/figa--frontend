@@ -119,6 +119,80 @@
   box-shadow: 0 10px 20px rgba(163, 230, 53, 0.4);
 }
 
+.authLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-primary) !important;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.authLink:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+.authArea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.userBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  max-width: 160px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.userName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logoutBtn:hover {
+  border-color: #FF6B6B;
+  color: #FF6B6B;
+}
+
 .mobileToggle {
   display: none;
   background: transparent;
@@ -147,5 +221,15 @@
 
   .menu.active {
     left: 0;
+  }
+
+  .authArea {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .userBadge {
+    max-width: none;
   }
 }
