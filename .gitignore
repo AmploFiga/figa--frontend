@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# A API tem repositório próprio (github.com/gsPatrick/blog--api)
+/api--blog/
+
+# Node
+**/node_modules/
+*.log
